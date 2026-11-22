@@ -81,75 +81,34 @@ const shopContainer = document.getElementById("shopContainer");
 
 const searchInput = document.getElementById("searchInput");
 
-
-// Find the search button.
-
 const searchButton = document.getElementById("searchButton");
-
-
-// Find all category buttons.
 
 const categoryButtons = document.querySelectorAll(".category-btn");
 
-
-// Find the element that displays the number of shops.
-
 const resultCount = document.getElementById("resultCount");
 
-
-// Find the message displayed when no shops are available.
-
 const noResult = document.getElementById("noResult");
-
-
-
-// Initially, the All category is selected.
 
 let selectedCategory = "All";
 
 
 
-/* ============================================
-   DISPLAY SHOP CARDS
-   ============================================ */
 
-
-// This function receives a list of shops
-// and displays those shops on the webpage.
 
 function displayShops(shopList) {
 
 
-    // STEP 1: Clear previously displayed cards.
-
     shopContainer.innerHTML = "";
-
-
-
-    // STEP 2: Display the total number of shops.
 
     resultCount.textContent = shopList.length + " shops found";
 
-
-
-    // STEP 3: Check whether the shop list is empty.
-
     if (shopList.length === 0) {
 
-        // Show the no result message.
-
         noResult.style.display = "block";
-
-
-        // Stop the function because there are no shops.
 
         return;
 
     }
-
-
-
-    // If shops are available, hide the no result message.
 
     noResult.style.display = "none";
 
@@ -265,59 +224,31 @@ function searchShops() {
     let searchText = searchInput.value;
 
 
-    // Convert the text to lowercase.
 
     searchText = searchText.toLowerCase();
 
 
-    // Remove unnecessary spaces from the beginning and end.
-
     searchText = searchText.trim();
 
-
-
-    // STEP 2: Create an empty array.
-
-    // Matching shops will be stored inside this array.
 
     let filteredShops = [];
 
 
 
-    // STEP 3: Check every shop one by one.
-
     for (let i = 0; i < shops.length; i++) {
 
 
-        // Get the current shop.
-
         let currentShop = shops[i];
-
-
-
-        // STEP 4: Check whether the shop name matches.
 
         let shopName = currentShop.name.toLowerCase();
 
         let matchesName = shopName.includes(searchText);
 
-
-
-        // STEP 5: Check whether the category matches.
-
         let shopCategory = currentShop.category.toLowerCase();
 
         let matchesCategory = shopCategory.includes(searchText);
 
-
-
-        // STEP 6: Check the selected category button.
-
         let matchesSelectedCategory = false;
-
-
-
-        // If All is selected, every category is allowed.
 
         if (selectedCategory === "All") {
 
@@ -325,49 +256,23 @@ function searchShops() {
 
         }
 
-
-
-        // If More is selected, show only More category shops.
-
         else if (selectedCategory === "More") {
-
             if (currentShop.category === "More") {
-
                 matchesSelectedCategory = true;
-
             }
-
         }
-
-
-
-        // Otherwise, check the exact selected category.
 
         else {
-
-            if (currentShop.category === selectedCategory) {
-
+                if (currentShop.category === selectedCategory) {
                 matchesSelectedCategory = true;
-
             }
-
         }
-
-
-
-        // STEP 7: Check both search and category conditions.
 
         if (
             (matchesName || matchesCategory) &&
             matchesSelectedCategory
         ) {
-
-
-            // If both conditions are true,
-            // add this shop to the filtered array.
-
             filteredShops.push(currentShop);
-
         }
 
 

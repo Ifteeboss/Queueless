@@ -1,280 +1,592 @@
-/* QueueLess - shops.css (shops list page) */
 
-/* ---------- Navbar (this page has no inner wrapper) ---------- */
+/* =========================================
+   1. GLOBAL COLORS AND DESIGN SETTINGS
+========================================= */
 
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  background: var(--primary);
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.12);
+:root {
+    --brand: #0f766e;
+    --brand-hover: #0d5e58;
+    --brand-soft: #ccfbf1;
+    --brand-tint: #f0fdfa;
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+
+    --bg-page: #f8fafc;
+    --bg-surface: #ffffff;
+
+    --border-color: #e2e8f0;
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
+    --shadow-pill: 0 14px 32px rgba(15, 23, 42, 0.16);
 }
 
-.navbar .logo a {
-  font-size: 20px;
-  font-weight: 700;
-  color: white;
-  text-decoration: none;
+
+/* =========================================
+   2. RESET DEFAULT BROWSER STYLES
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+   3. BODY AND TEXT STYLES
+========================================= */
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.55;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Headings use a different font */
+h1,
+h2,
+h3,
+.logo a {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+
+/* =========================================
+   4. NAVIGATION BAR
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    height: 68px;
+    padding: 0 max(24px, calc((100vw - 1180px) / 2));
+
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Website logo */
+.logo a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--brand);
+
+    text-decoration: none;
+    letter-spacing: -0.025em;
+}
+
+/* Q letter inside the logo */
+.logo a::before {
+    content: "Q";
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+
+    background-color: var(--brand);
+    color: #ffffff;
+
+    font-size: 1.05rem;
+    font-weight: 800;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Navigation links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .nav-links span {
-  opacity: 0.6;
+    display: none;
 }
 
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
+/* First navigation button */
+.nav-links a:first-of-type {
+    padding: 8px 16px;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    color: var(--text-main);
+    background-color: #ffffff;
+
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition: all 0.15s ease;
 }
 
-.nav-links a:hover {
-  text-decoration: underline;
+/* First button hover effect */
+.nav-links a:first-of-type:hover {
+    border-color: var(--brand);
+    color: var(--brand);
 }
 
-/* ---------- Page ---------- */
+/* Second navigation button */
+.nav-links a:last-of-type {
+    padding: 8px 18px;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    color: #ffffff;
+    background-color: var(--brand);
+
+    border: 1.5px solid var(--brand);
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition: background 0.15s ease;
+}
+
+/* Second button hover effect */
+.nav-links a:last-of-type:hover {
+    background-color: var(--brand-hover);
+}
+
+
+/* =========================================
+   5. SHOPS PAGE MAIN LAYOUT
+========================================= */
 
 .shops-container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 32px 24px 48px;
+    width: 100%;
+    padding-bottom: 72px;
 }
+
+
+/* =========================================
+   6. PAGE HEADING / BANNER
+========================================= */
 
 .page-heading {
-  margin-bottom: 24px;
-  text-align: center;
+    padding: 60px 20px 80px;
+
+    text-align: center;
+    color: #ffffff;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(15, 23, 42, 0.78) 0%,
+            rgba(15, 23, 42, 0.68) 100%
+        ),
+        url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
 }
 
+/* Main heading */
+.page-heading h1 {
+    max-width: 720px;
+    margin: 0 auto 10px;
+
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+}
+
+/* Small description under the heading */
 .page-heading p {
-  margin: 0;
-  color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto;
+
+    font-size: 1.05rem;
+    color: #e2e8f0;
 }
 
-/* Search */
+
+/* =========================================
+   7. SEARCH BAR
+========================================= */
+
 .search-section {
-  display: flex;
-  gap: 12px;
-  max-width: 640px;
-  margin: 0 auto 24px;
+    position: relative;
+    z-index: 10;
+
+    max-width: 680px;
+    margin: -34px auto 0;
+
+    padding: 7px 7px 7px 22px;
+
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+
+    box-shadow: var(--shadow-pill);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
+/* Search input field */
 .search-section input {
-  flex: 1;
-  width: auto;
-  height: 48px;
-  padding: 0 16px;
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    font-size: 0.96rem;
+    font-family: inherit;
+
+    color: var(--text-main);
+    background: transparent;
 }
 
+/* Placeholder text inside search */
+.search-section input::placeholder {
+    color: #94a3b8;
+}
+
+/* Search button */
 .search-section button {
-  width: 110px;
-  height: 48px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  color: white;
-  background: var(--primary);
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
+    padding: 12px 26px;
+
+    border: none;
+    border-radius: 999px;
+
+    background-color: var(--brand);
+    color: #ffffff;
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background 0.15s ease, transform 0.1s ease;
 }
 
+/* Search button hover effect */
 .search-section button:hover {
-  background: var(--dark);
+    background-color: var(--brand-hover);
+    transform: scale(1.02);
 }
 
-/* Category buttons */
+
+/* =========================================
+   8. CATEGORY FILTER BUTTONS
+========================================= */
+
 .category-section {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 32px;
+    max-width: 1180px;
+    margin: 28px auto 0;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
 }
 
+/* Individual category button */
 .category-btn {
-  padding: 10px 22px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--dark);
-  background: #CCFBF1;
-  border: 1px solid var(--primary);
-  border-radius: var(--radius);
-  cursor: pointer;
+    padding: 10px 22px;
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+
+    border: 1.5px solid var(--border-color);
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    transition: all 0.18s ease;
 }
 
+/* Category button hover effect */
 .category-btn:hover {
-  background: #99F6E4;
+    border-color: var(--brand);
+    color: var(--brand);
+    background-color: var(--brand-tint);
 }
 
+/* Selected category button */
 .category-btn.active {
-  color: white;
-  background: var(--primary);
+    background-color: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
 }
 
-/* Results */
+
+/* =========================================
+   9. SHOP LIST SECTION
+========================================= */
+
+.shop-section {
+    max-width: 1180px;
+    margin: 40px auto 0;
+    padding: 0 20px;
+}
+
+/* Heading above the shop cards */
 .result-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+
+    border-bottom: 1px solid var(--border-color);
 }
 
+/* Shop section title */
 .result-heading h2 {
-  margin: 0;
-  font-size: 18px;
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    letter-spacing: -0.02em;
+    color: var(--text-main);
 }
 
-.result-heading p {
-  margin: 0;
-  color: var(--muted);
+/* Number of shops found */
+#resultCount {
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    color: var(--brand);
+    background-color: var(--brand-tint);
+
+    border: 1px solid var(--brand-soft);
+
+    padding: 6px 14px;
+    border-radius: 999px;
 }
 
+
+/* =========================================
+   10. SHOP CARDS GRID
+========================================= */
+
+/* Displays shop cards in three columns */
 .shop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
 }
 
-.shop-card {
-  overflow: hidden;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+/* Common design for every shop card */
+.shop-grid > div,
+.shop-grid > article {
+    background-color: var(--bg-surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    padding: 20px;
+
+    box-shadow: var(--shadow-sm);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.shop-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 150px;
-  color: var(--muted);
-  background: #CCFBF1;
-  border-bottom: 1px solid var(--border);
-  font-weight: 700;
+/* Shop card hover effect */
+.shop-grid > div:hover,
+.shop-grid > article:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
 }
 
-.shop-category {
-  display: inline-block;
-  margin: 16px 16px 8px;
-  padding: 4px 10px;
-  color: var(--primary);
-  background: #CCFBF1;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
+/* Shop images */
+.shop-grid img {
+    width: 100%;
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: var(--radius-md);
+    background-color: var(--brand-soft);
 }
 
-.shop-card h3 {
-  margin: 0 16px 8px;
-  font-size: 18px;
+/* Shop name */
+.shop-grid h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
 }
 
-.shop-info {
-  margin: 4px 16px;
-  color: var(--muted);
-  font-size: 13px;
+/* Shop description */
+.shop-grid p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
 }
 
-.shop-buttons {
-  display: flex;
-  gap: 10px;
-  padding: 16px;
+/* Buttons and links inside shop cards */
+.shop-grid button,
+.shop-grid a {
+    margin-top: auto;
+
+    padding: 10px 14px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.15s ease;
 }
 
-.details-btn,
-.book-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  flex: 1;
-  text-decoration: none;
-  border-radius: var(--radius);
-  font-weight: 700;
-}
 
-.details-btn {
-  color: var(--primary);
-  border: 1px solid var(--primary);
-}
-
-.book-btn {
-  color: white;
-  background: var(--primary);
-  border: 1px solid var(--primary);
-}
-
-.details-btn:hover {
-  background: #CCFBF1;
-}
-
-.book-btn:hover {
-  background: var(--dark);
-  border-color: var(--dark);
-}
+/* =========================================
+   11. NO RESULT MESSAGE
+========================================= */
 
 .no-result {
-  display: none;
-  padding: 40px 16px;
-  text-align: center;
-  color: var(--muted);
-  background: white;
-  border: 1px dashed var(--border);
-  border-radius: 12px;
+    display: none;
+
+    text-align: center;
+
+    padding: 48px 20px;
+    margin-top: 16px;
+
+    background-color: var(--bg-surface);
+
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius-lg);
+
+    color: var(--text-muted);
+    font-size: 0.98rem;
 }
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
 
 .footer {
-  padding: 20px 24px;
-  text-align: center;
-  color: var(--muted);
-  background: white;
-  border-top: 1px solid var(--border);
+    margin-top: auto;
+
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+
+    padding: 24px 20px;
+
+    text-align: center;
+
+    font-size: 0.88rem;
+    color: var(--text-light);
 }
 
-.footer p {
-  margin: 0;
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+/* Tablets and smaller laptops */
+@media (max-width: 960px) {
+
+    .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-@media (max-width: 900px) {
-  .shop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
+/* Mobile devices */
+@media (max-width: 640px) {
+
+    /* Adjust search bar for mobile */
+    .search-section {
+        margin: -28px 16px 0;
+        padding: 8px 8px 8px 16px;
+    }
+
+    .search-section button {
+        padding: 11px 18px;
+    }
+
+    /* Show one shop card per row */
+    .shop-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-/* ---------- Phone (390px) ---------- */
 
-@media (max-width: 560px) {
-  .navbar {
-    padding: 14px 16px;
-  }
+/* Smaller mobile screens */
+@media (max-width: 600px) {
 
-  .shops-container {
-    padding: 20px 16px 40px;
-  }
+    /* Navbar spacing */
+    .navbar {
+        padding: 0 16px;
+        height: 64px;
+    }
 
-  .search-section {
-    gap: 8px;
-  }
+    .logo a {
+        font-size: 1.2rem;
+    }
 
-  .search-section button {
-    width: 90px;
-  }
+    .nav-links {
+        gap: 8px;
+    }
 
-  .category-section {
-    gap: 8px;
-  }
+    /* Smaller navigation buttons */
+    .nav-links a:first-of-type,
+    .nav-links a:last-of-type {
+        padding: 7px 12px;
+        font-size: 0.82rem;
+    }
 
-  .category-btn {
-    padding: 8px 16px;
-  }
-
-  .shop-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .result-heading {
-    gap: 12px;
-  }
+    /* Footer spacing */
+    .footer {
+        padding: 20px 12px;
+    }
 }

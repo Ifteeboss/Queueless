@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop Details | QueueLess</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/shop-details.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <a href="shops.html">QueueLess</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="shops.html">Back to Shops</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Shop Details -->
+    <main class="details-container">
+
+        <!-- Shop Information -->
+        <section class="shop-header">
+
+            <div class="shop-image">
+                <img id="shopImage" src="" alt="Shop Image">
+            </div>
+
+            <div class="shop-intro">
+
+                <span id="shopCategory" class="category">Category</span>
+
+                <h1 id="shopName">Shop Name</h1>
+
+                <p id="shopDescription">
+                    Shop description will appear here.
+                </p>
+
+                <div class="shop-rating">
+                    <span id="shopRating">Rating: 0.0</span>
+                    <span id="shopStatus">Open</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Shop Information Cards -->
+        <section class="information-section">
+
+            <h2>Shop Information</h2>
+
+            <div class="information-grid">
+
+                <div class="info-card">
+                    <h3>Address</h3>
+                    <p id="shopAddress">Address</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Phone Number</h3>
+                    <p id="shopPhone">Phone</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Email</h3>
+                    <p id="shopEmail">Email</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Opening Hours</h3>
+                    <p id="shopHours">Opening hours</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Services -->
+        <section class="services-section">
+
+            <h2>Available Services</h2>
+
+            <div id="servicesContainer" class="services-grid">
+                <!-- Services will be added using JavaScript -->
+            </div>
+
+        </section>
+
+
+        <!-- Appointment Information -->
+        <section class="appointment-section">
+
+            <div>
+                <h2>Book Your Appointment</h2>
+                <p>Choose this shop and book your next available slot.</p>
+                <p id="nextSlot"></p>
+            </div>
+
+            <button id="bookButton">Book Now</button>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 QueueLess. All rights reserved.</p>
+    </footer>
+
+
+    <script src="js/shop-details.js"></script>
+
+</body>
+</html>

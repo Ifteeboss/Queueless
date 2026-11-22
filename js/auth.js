@@ -547,14 +547,6 @@ if (loginForm) {
         }));
 
 
-
-        // ==================================
-        // REDIRECT TO DASHBOARD
-        // ==================================
-
-
-        // Open different pages according to user role
-
         if (found.role === "provider") {
 
             window.location.href = "pages/provider/provider-dashboard.html";
@@ -564,11 +556,9 @@ if (loginForm) {
             window.location.href = "pages/admin/admin-dashboard.html";
 
         } else {
-
             window.location.href = "shops.html";
-
+            
         }
-
     });
 
 }

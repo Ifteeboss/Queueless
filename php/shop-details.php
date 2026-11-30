@@ -73,22 +73,22 @@ if ($shop && !empty($shop["opening_time"]) && !empty($shop["closing_time"])) {
             <section class="shop-header">
                 <div class="shop-image">
                     <?php if (!empty($shop["image"])) { ?>
-                        <img id="shopImage" src="../<?php echo htmlspecialchars($shop["image"]); ?>" alt="Shop Image">
+                        <img src="../<?php echo htmlspecialchars($shop["image"]); ?>" alt="Shop Image">
                     <?php } else { ?>
                         <p>Shop Image Not Available</p>
                     <?php } ?>
                 </div>
 
                 <div class="shop-intro">
-                    <span id="shopCategory" class="category">
+                    <span class="category">
                         <?php echo htmlspecialchars($shop["category"]); ?>
                     </span>
 
-                    <h1 id="shopName">
+                    <h1>
                         <?php echo htmlspecialchars($shop["shop_name"]); ?>
                     </h1>
 
-                    <p id="shopDescription">
+                    <p>
                         <?php echo !empty($shop["description"]) ? htmlspecialchars($shop["description"]) : "No description available."; ?>
                     </p>
 
@@ -129,7 +129,7 @@ if ($shop && !empty($shop["opening_time"]) && !empty($shop["closing_time"])) {
 
             <section class="services-section">
                 <h2>Available Services</h2>
-                <div id="servicesContainer" class="services-grid">
+                <div class="services-grid">
                     <?php if (count($services) > 0) { ?>
                         <?php foreach ($services as $service) { ?>
                             <div class="service-card">
@@ -150,7 +150,6 @@ if ($shop && !empty($shop["opening_time"]) && !empty($shop["closing_time"])) {
                     <p>Choose this shop and book your next available slot.</p>
                 </div>
                 <button
-                    id="bookButton"
                     onclick="window.location.href='../book.html?shop=<?php echo (int)$shop["provider_id"]; ?>'"
                 >
                     Book Now

@@ -157,9 +157,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <a href="../login.html" class="btn">Go to Log in</a>
                 </div>
             <?php } else { ?>
-                <div id="formView">
-                    <h1>Create your account</h1>
-                    <p class="lead">Book a time slot, get a token, skip the wait.</p>
+                <h1>Create your account</h1>
+                <p class="lead">Book a time slot, get a token, skip the wait.</p>
 
                     <form id="registerForm" method="POST" action="register.php" enctype="multipart/form-data">
                         <div class="segmented">
@@ -324,11 +323,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         <button type="submit" class="btn">Create account</button>
                     </form>
 
-                    <p class="switch">
-                        Already have an account?
-                        <a href="../login.html">Log in</a>
-                    </p>
-                </div>
+                <p class="switch">
+                    Already have an account?
+                    <a href="../login.html">Log in</a>
+                </p>
             <?php } ?>
         </section>
     </main>

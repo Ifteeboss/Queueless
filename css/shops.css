@@ -129,10 +129,6 @@ h3,
     gap: 12px;
 }
 
-.nav-links span {
-    display: none;
-}
-
 /* First navigation button */
 .nav-links a:first-of-type {
     padding: 8px 16px;
@@ -417,8 +413,7 @@ h3,
 }
 
 /* Common design for every shop card */
-.shop-grid > div,
-.shop-grid > article {
+.shop-grid > div {
     background-color: var(--bg-surface);
 
     border: 1px solid var(--border-color);
@@ -436,8 +431,7 @@ h3,
 }
 
 /* Shop card hover effect */
-.shop-grid > div:hover,
-.shop-grid > article:hover {
+.shop-grid > div:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);
 }
@@ -466,8 +460,7 @@ h3,
     color: var(--text-muted);
 }
 
-/* Buttons and links inside shop cards */
-.shop-grid button,
+/* Links inside shop cards */
 .shop-grid a {
     margin-top: auto;
 

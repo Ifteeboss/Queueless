@@ -61,18 +61,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 if (isset($_FILES["shopImage"]) && $_FILES["shopImage"]["error"] !== UPLOAD_ERR_NO_FILE) {
                     $image = $_FILES["shopImage"];
-                    $mimeType = $image["error"] === UPLOAD_ERR_OK
-                        ? (new finfo(FILEINFO_MIME_TYPE))->file($image["tmp_name"])
-                        : false;
+
+                    if ($image["error"] !== UPLOAD_ERR_OK) {
+                        throw new RuntimeException("Image upload failed. Please try a smaller file.");
+                    }
+
+                    if ($image["size"] > 20 * 1024 * 1024) {
+                        throw new RuntimeException("Shop image must be under 20 MB.");
+                    }
+
+                    $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($image["tmp_name"]);
                     $extensions = [
                         "image/jpeg" => "jpg",
                         "image/png" => "png",
                         "image/gif" => "gif",
-                        "image/webp" => "webp"
+                        "image/webp" => "webp",
+                        "image/avif" => "avif"
                     ];
 
-                    if ($mimeType === false || !isset($extensions[$mimeType]) || $image["size"] > 5 * 1024 * 1024) {
-                        throw new RuntimeException("Please upload a JPG, PNG, GIF, or WEBP image under 5 MB.");
+                    if ($mimeType === false || !isset($extensions[$mimeType])) {
+                        throw new RuntimeException("Please upload a JPG, PNG, GIF, WEBP, or AVIF image.");
                     }
 
                     $filename = bin2hex(random_bytes(16)) . "." . $extensions[$mimeType];

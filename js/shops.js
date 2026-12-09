@@ -1,105 +1,290 @@
+
+// Store all shops
 let shops = [];
+
+// Store selected category
 let selectedCategory = "All";
 
-const shopContainer = document.getElementById("shopContainer");
-const searchInput = document.getElementById("searchInput");
-const searchButton = document.getElementById("searchButton");
-const categoryButtons = document.querySelectorAll(".category-btn");
-const resultCount = document.getElementById("resultCount");
-const noResult = document.getElementById("noResult");
 
-function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text ?? "";
+// Get HTML elements
+let shopContainer = document.getElementById("shopContainer");
+
+let searchInput = document.getElementById("searchInput");
+
+let searchButton = document.getElementById("searchButton");
+
+let categoryButtons = document.querySelectorAll(".category-btn");
+
+let resultCount = document.getElementById("resultCount");
+
+let noResult = document.getElementById("noResult");
+
+
+// Function to protect HTML output
+function escapeHtml(text)
+{
+    let div = document.createElement("div");
+
+    if (text == null)
+    {
+        text = "";
+    }
+
+    div.textContent = text;
+
     return div.innerHTML;
 }
 
-async function loadShops() {
-    try {
-        const response = await fetch("./php/get-shops.php");
-        const data = await response.json();
 
-        if (!response.ok || !data.success) {
-            throw new Error(data.message || "Failed to load shops.");
+// Load shops from database
+function loadShops()
+{
+    // Create XMLHttpRequest object
+    let xhttp = new XMLHttpRequest();
+
+    // Open connection with PHP file
+    xhttp.open("GET", "./php/get-shops.php", true);
+
+
+    // Check server response
+    xhttp.onreadystatechange = function()
+    {
+        if (xhttp.readyState == 4)
+        {
+            if (xhttp.status == 200)
+            {
+                // Convert JSON into JavaScript object
+                let data = JSON.parse(xhttp.responseText);
+
+                // Check whether data was loaded successfully
+                if (data.success == true)
+                {
+                    shops = data.shops;
+
+                    displayShops(shops);
+                }
+                else
+                {
+                    shopContainer.textContent = "Unable to load shops.";
+                }
+            }
+            else
+            {
+                shopContainer.textContent = "Unable to load shops.";
+            }
         }
+    };
 
-        shops = data.shops;
-        displayShops(shops);
-    } catch (error) {
-        console.error("Error loading shops:", error);
-        shopContainer.textContent = "Unable to load shops.";
-    }
+
+    // Send request
+    xhttp.send();
 }
 
-function displayShops(shopList) {
-    shopContainer.innerHTML = "";
-    resultCount.textContent = shopList.length + (shopList.length === 1 ? " shop found" : " shops found");
 
-    if (shopList.length === 0) {
-        noResult.style.display = "block";
-        return;
+// Display shops on the page
+function displayShops(shopList)
+{
+    // Clear previous shop cards
+    shopContainer.innerHTML = "";
+
+
+    // Update result count
+    if (shopList.length == 1)
+    {
+        resultCount.textContent = "1 shop found";
+    }
+    else
+    {
+        resultCount.textContent = shopList.length + " shops found";
     }
 
-    noResult.style.display = "none";
 
-    for (const currentShop of shopList) {
-        const shopCard = document.createElement("div");
+    // Check whether shops are available
+    if (shopList.length == 0)
+    {
+        noResult.style.display = "block";
+
+        return;
+    }
+    else
+    {
+        noResult.style.display = "none";
+    }
+
+
+    // Display each shop
+    for (let i = 0; i < shopList.length; i++)
+    {
+        let currentShop = shopList[i];
+
+
+        // Create shop card
+        let shopCard = document.createElement("div");
+
         shopCard.className = "shop-card";
 
-        const hoursText = currentShop.closing_time
-            ? `Open until ${escapeHtml(currentShop.closing_time)}`
-            : "Hours not available";
 
-        const imageMarkup = currentShop.image
-            ? `<img src="${escapeHtml(currentShop.image)}" alt="${escapeHtml(currentShop.shop_name)}">`
-            : "Shop Image";
+        // Check shop opening information
+        let hoursText = "Hours not available";
 
-        shopCard.innerHTML = `
-            <div class="shop-image">${imageMarkup}</div>
-            <span class="shop-category">${escapeHtml(currentShop.category)}</span>
-            <h3>${escapeHtml(currentShop.shop_name)}</h3>
-            <p class="shop-info">${hoursText}</p>
-            <div class="shop-buttons">
-                <a href="./php/shop-details.php?shop=${encodeURIComponent(currentShop.provider_id)}">
-                    View Details
-                </a>
-            </div>
-        `;
+        if (currentShop.closing_time != null && currentShop.closing_time != "")
+        {
+            hoursText = "Open until " + escapeHtml(currentShop.closing_time);
+        }
 
+
+        // Check shop image
+        let imageMarkup = "Shop Image";
+
+        if (currentShop.image != null && currentShop.image != "")
+        {
+            imageMarkup =
+                '<img src="' + escapeHtml(currentShop.image) +
+                '" alt="' + escapeHtml(currentShop.shop_name) + '">';
+        }
+
+
+        // Create shop card HTML
+        let cardHTML =
+
+            '<div class="shop-image">' +
+                imageMarkup +
+            '</div>' +
+
+            '<span class="shop-category">' +
+                escapeHtml(currentShop.category) +
+            '</span>' +
+
+            '<h3>' +
+                escapeHtml(currentShop.shop_name) +
+            '</h3>' +
+
+            '<p class="shop-info">' +
+                hoursText +
+            '</p>' +
+
+            '<div class="shop-buttons">' +
+
+                '<a href="./php/shop-details.php?shop=' +
+                    encodeURIComponent(currentShop.provider_id) +
+                '">' +
+
+                    'View Details' +
+
+                '</a>' +
+
+            '</div>';
+
+
+        // Add HTML inside shop card
+        shopCard.innerHTML = cardHTML;
+
+
+        // Add shop card to page
         shopContainer.appendChild(shopCard);
     }
 }
 
-function searchShops() {
-    const searchText = searchInput.value.trim().toLowerCase();
 
-    const filteredShops = shops.filter(function (currentShop) {
-        const matchesSearch =
-            currentShop.shop_name.toLowerCase().includes(searchText) ||
-            currentShop.category.toLowerCase().includes(searchText);
+// Search shops
+function searchShops()
+{
+    // Get search text
+    let searchText = searchInput.value.trim().toLowerCase();
 
-        const matchesCategory =
-            selectedCategory === "All" || currentShop.category === selectedCategory;
 
-        return matchesSearch && matchesCategory;
-    });
+    // Store filtered shops
+    let filteredShops = [];
 
+
+    // Check every shop
+    for (let i = 0; i < shops.length; i++)
+    {
+        let currentShop = shops[i];
+
+
+        // Check shop name
+        let shopName = currentShop.shop_name.toLowerCase();
+
+        // Check category
+        let categoryName = currentShop.category.toLowerCase();
+
+
+        let matchesSearch = false;
+
+        let matchesCategory = false;
+
+
+        // Search by shop name or category
+        if (shopName.includes(searchText) || categoryName.includes(searchText))
+        {
+            matchesSearch = true;
+        }
+
+
+        // Check selected category
+        if (selectedCategory == "All")
+        {
+            matchesCategory = true;
+        }
+        else if (currentShop.category == selectedCategory)
+        {
+            matchesCategory = true;
+        }
+
+
+        // Add matching shops
+        if (matchesSearch == true && matchesCategory == true)
+        {
+            filteredShops.push(currentShop);
+        }
+    }
+
+
+    // Display filtered shops
     displayShops(filteredShops);
 }
 
-searchButton.addEventListener("click", searchShops);
-searchInput.addEventListener("input", searchShops);
 
-for (const button of categoryButtons) {
-    button.addEventListener("click", function () {
-        for (const btn of categoryButtons) {
-            btn.classList.remove("active");
+// Search button click
+searchButton.addEventListener("click", function()
+{
+    searchShops();
+});
+
+
+// Search while typing
+searchInput.addEventListener("input", function()
+{
+    searchShops();
+});
+
+
+// Category button click
+for (let i = 0; i < categoryButtons.length; i++)
+{
+    categoryButtons[i].addEventListener("click", function()
+    {
+        // Remove active class from all buttons
+        for (let j = 0; j < categoryButtons.length; j++)
+        {
+            categoryButtons[j].classList.remove("active");
         }
 
-        button.classList.add("active");
-        selectedCategory = button.getAttribute("data-category");
+
+        // Add active class to selected button
+        this.classList.add("active");
+
+
+        // Get selected category
+        selectedCategory = this.getAttribute("data-category");
+
+
+        // Search shops again
         searchShops();
     });
 }
 
+
+// Load shops when page opens
 loadShops();

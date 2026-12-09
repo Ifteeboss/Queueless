@@ -1,102 +1,133 @@
-function showMessage(message) {
-    const messageElement = document.getElementById("message");
-    if (messageElement) {
+
+// Show message on the page
+function showMessage(message)
+{
+    let messageElement = document.getElementById("message");
+
+    if(messageElement != null)
+    {
         messageElement.textContent = message;
     }
 }
 
-// Toggle provider fields on registration page
-const roleButtons = document.getElementsByName("role");
-const providerFields = document.getElementById("providerFields");
 
-function updateProviderFields() {
-    if (!providerFields) {
+// Show login error message
+let url = new URLSearchParams(window.location.search);
+
+let error = url.get("error");
+
+if(error == "empty")
+{
+    showMessage("Please enter your email or phone and password.");
+}
+else if(error == "invalid")
+{
+    showMessage("Invalid email, phone, or password.");
+}
+else if(error == "failed")
+{
+    showMessage("Login failed. Please try again.");
+}
+
+
+
+// Show provider fields when provider is selected
+let roleButtons = document.getElementsByName("role");
+
+let providerFields = document.getElementById("providerFields");
+
+
+// Function to show or hide provider fields
+function updateProviderFields()
+{
+    if(providerFields == null)
+    {
         return;
     }
 
-    const isProvider = Array.from(roleButtons).some(
-        (button) => button.value === "provider" && button.checked
-    );
-    providerFields.classList.toggle("hidden", !isProvider);
+    let isProvider = false;
+
+    for(let i = 0; i < roleButtons.length; i++)
+    {
+        if(roleButtons[i].value == "provider" && roleButtons[i].checked)
+        {
+            isProvider = true;
+        }
+    }
+
+    if(isProvider)
+    {
+        providerFields.classList.remove("hidden");
+    }
+    else
+    {
+        providerFields.classList.add("hidden");
+    }
 }
 
-for (const button of roleButtons) {
-    button.addEventListener("change", updateProviderFields);
+
+// Check when user selects a role
+for(let i = 0; i < roleButtons.length; i++)
+{
+    roleButtons[i].addEventListener("change", updateProviderFields);
 }
+
+// Run when page loads
 updateProviderFields();
 
-// Show / hide password inputs
-const toggleButtons = document.querySelectorAll(".toggle-pass");
 
-for (const button of toggleButtons) {
-    button.addEventListener("click", function () {
-        const target = document.getElementById(this.dataset.target);
-        if (!target) {
-            return;
-        }
 
-        const showPassword = target.type === "password";
-        target.type = showPassword ? "text" : "password";
-        this.textContent = showPassword ? "Hide" : "Show";
-    });
-}
+// Show or hide password
+let toggleButtons = document.querySelectorAll(".toggle-pass");
 
-// Update password strength bar
-const passwordInput = document.getElementById("password");
-const strengthBar = document.getElementById("strengthBar");
+for(let i = 0; i < toggleButtons.length; i++)
+{
+    toggleButtons[i].addEventListener("click", function()
+    {
+        let targetID = this.getAttribute("data-target");
 
-if (passwordInput && strengthBar) {
-    passwordInput.addEventListener("input", function () {
-        if (this.value.length < 4) {
-            strengthBar.style.width = "20%";
-        } else if (this.value.length < 8) {
-            strengthBar.style.width = "50%";
-        } else {
-            strengthBar.style.width = "100%";
-        }
-    });
-}
+        let passwordInput = document.getElementById(targetID);
 
-// Handle login submission
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-    loginForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const identifier = document.getElementById("identifier").value.trim();
-        const password = document.getElementById("password").value;
-
-        if (identifier === "" || password === "") {
-            showMessage("Please enter your email or phone and password.");
-            return;
-        }
-
-        const loginButton = loginForm.querySelector("button[type='submit']");
-        loginButton.disabled = true;
-        loginButton.textContent = "Logging in...";
-
-        try {
-            const response = await fetch("php/login.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ identifier, password })
-            });
-
-            const result = await response.json();
-
-            if (!response.ok || !result.success) {
-                showMessage(result.message || "Login failed.");
-                return;
+        if(passwordInput != null)
+        {
+            if(passwordInput.type == "password")
+            {
+                passwordInput.type = "text";
+                this.textContent = "Hide";
             }
+            else
+            {
+                passwordInput.type = "password";
+                this.textContent = "Show";
+            }
+        }
+    });
+}
 
-            window.location.href = "shops.html";
-        } catch (error) {
-            showMessage("Unable to connect to the server.");
-            console.error("Login error:", error);
-        } finally {
-            loginButton.disabled = false;
-            loginButton.textContent = "Log in";
+
+
+// Check password strength
+let passwordInput = document.getElementById("password");
+
+let strengthBar = document.getElementById("strengthBar");
+
+if(passwordInput != null && strengthBar != null)
+{
+    passwordInput.addEventListener("input", function()
+    {
+        let passwordLength = passwordInput.value.length;
+
+        if(passwordLength < 4)
+        {
+            strengthBar.style.width = "20%";
+        }
+        else if(passwordLength < 8)
+        {
+            strengthBar.style.width = "50%";
+        }
+        else
+        {
+            strengthBar.style.width = "100%";
         }
     });
 }

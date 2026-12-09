@@ -20,7 +20,7 @@
         <aside class="brand">
 
             <a class="brand-logo" href=" " aria-label="QueueLess home">
-                QueueLess   
+                QueueLess
             </a>
 
             <div class="token-pill">
@@ -57,9 +57,8 @@
                     <a href="php/register.php" class="link">Sign up</a>
                 </p>
 
-
                 <!-- Login form starts here -->
-                <form id="loginForm">
+                <form id="loginForm" action="php/login.php" method="POST">
 
                     <!-- Email or phone number -->
                     <div class="field">
@@ -69,11 +68,12 @@
                         <input
                             type="text"
                             id="identifier"
+                            name="identifier"
                             placeholder="you@example.com or 01712345678"
+                            required
                         >
 
                     </div>
-
 
                     <!-- Password field -->
                     <div class="field">
@@ -85,7 +85,9 @@
                             <input
                                 type="password"
                                 id="password"
+                                name="password"
                                 placeholder="Your password"
+                                required
                             >
 
                             <button
@@ -98,18 +100,15 @@
 
                     </div>
 
-
-                    <!-- Error message will appear here -->
+                    <!-- Error message -->
                     <p id="message" class="error"></p>
 
-
                     <!-- Login button -->
-                    <button type="submit" class="btn btn-round">
+                    <button type="submit" name="login" class="btn btn-round">
                         Log in
                     </button>
 
-
-                    <!-- Remember me checkbox -->
+                    <!-- Remember me -->
                     <label class="remember">
 
                         <input type="checkbox" id="remember" checked>
@@ -125,7 +124,6 @@
         </main>
 
     </div>
-
 
     <script src="js/auth.js"></script>
 

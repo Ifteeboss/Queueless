@@ -1,56 +1,90 @@
+
 <?php
 
-require_once "db.php";
-
-header("Content-Type: application/json");
 session_start();
 
-$input = json_decode(file_get_contents("php://input"), true);
-$identifier = trim($input["identifier"] ?? "");
-$password = $input["password"] ?? "";
+include("db.php");
 
-if ($identifier === "" || $password === "") {
-    http_response_code(400);
-    echo json_encode([
-        "success" => false,
-        "message" => "Please enter your email or phone and password."
-    ]);
-    exit;
-}
+// Initialize variables
+$identifier = "";
+$password = "";
+$error = "";
 
-try {
-    $stmt = $conn->prepare(
-        "SELECT user_id, full_name, email, phone, password_hash, role
-         FROM users
-         WHERE email = :identifier OR phone = :identifier
-         LIMIT 1"
-    );
-    $stmt->execute([":identifier" => $identifier]);
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($_SERVER["REQUEST_METHOD"] == "POST")
+{
+    // Get form values
+    $identifier = trim($_POST["identifier"]);
+    $password = $_POST["password"];
 
-    if (!$user || !password_verify($password, $user["password_hash"])) {
-        http_response_code(401);
-        echo json_encode([
-            "success" => false,
-            "message" => "Invalid email, phone, or password."
-        ]);
-        exit;
+    // Check empty fields
+    if (empty($identifier))
+    {
+        $error = "Enter Email or Phone Number";
     }
 
-    $_SESSION["user"] = [
-        "id" => $user["user_id"],
-        "name" => $user["full_name"],
-        "email" => $user["email"],
-        "phone" => $user["phone"],
-        "role" => $user["role"]
-    ];
+    else if (empty($password))
+    {
+        $error = "Enter Password";
+    }
 
-    echo json_encode(["success" => true]);
-} catch (PDOException $error) {
-    error_log($error->getMessage());
-    http_response_code(500);
-    echo json_encode([
-        "success" => false,
-        "message" => "Login failed. Please try again."
-    ]);
+    else
+    {
+        // Search user in database
+        $identifier = mysqli_real_escape_string($conn, $identifier);
+
+        $sql = "SELECT * FROM users
+                WHERE email='$identifier'
+                OR phone='$identifier'";
+
+        $result = mysqli_query($conn, $sql);
+
+        // Check whether user exists
+        if ($result && mysqli_num_rows($result) == 1)
+        {
+            // Get user information
+            $row = mysqli_fetch_assoc($result);
+
+            // Check password
+            if (password_verify($password, $row["password_hash"]))
+            {
+                // Store user information in session
+                $_SESSION["user"] = [
+                    "id" => $row["user_id"],
+                    "name" => $row["full_name"],
+                    "email" => $row["email"],
+                    "phone" => $row["phone"],
+                    "role" => $row["role"]
+                ];
+                
+                if ($row["role"] == "provider")
+               { 
+               header("Location: ../Rashed%20Musharof.../provider-dashboard.php");
+               exit;
+               }
+                else if($row["role"] == "customer")
+                {
+                    header("Location: ../shops.html");
+                    exit;
+                }
+                else if($row["role"] == "admin")
+                {
+                    header("Location: ../admin-dashboard.php");
+                    exit;
+                }
+
+            }
+
+            else
+            {
+                $error = "Invalid Email/Phone or Password";
+            }
+        }
+
+        else
+        {
+            $error = "Invalid Email/Phone or Password";
+        }
+    }
 }
+
+?>

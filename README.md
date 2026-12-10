@@ -1,11 +1,12 @@
- 
 # QueueLess – Smart Shop Appointment & Queue Management System
 
 **QueueLess** is a web-based appointment and queue management platform designed to make visiting service shops easier and more convenient.
 
-Instead of waiting in long queues, customers can explore available shops and access appointment booking options.
+Instead of waiting in long queues, customers can explore available shops, view shop information, check available services, and access appointment booking options.
 
-The platform aims to save customers' time while helping service providers manage their shops and appointments more efficiently.
+The platform also provides service providers with a dedicated dashboard to manage their shop information, services, appointments, and sales.
+
+**QueueLess – Spend less time waiting, more time living.**
 
 ---
 
@@ -13,33 +14,47 @@ The platform aims to save customers' time while helping service providers manage
 
 Many people waste valuable time waiting for everyday services such as haircuts, doctor consultations, and dental appointments.
 
-QueueLess aims to address this problem by providing an online platform where customers can discover service providers, explore their services, and manage appointments through a simple interface.
+QueueLess aims to address this problem by providing an online platform where customers can discover service providers, explore their services, and access appointment-related features through a simple interface.
 
-The project is being developed using **HTML, CSS, JavaScript, PHP, and MySQL**, with PHP handling server-side operations and MySQL managing application data.
+The project is developed using **HTML, CSS, JavaScript, PHP, and MySQL**. PHP handles server-side operations, while MySQL manages application data.
+
+---
 
 ## Features
 
 ### Customer
 
-- Register a new account and log in.
+- Register a new customer account.
+- Log in using email or phone number.
 - Browse available shops stored in the database.
 - Search shops by name.
-- Filter shops by category, such as Barber, Doctor, Dentist, and others.
-- View shop names, categories, and opening hours.
+- Filter shops by category.
+- View individual shop details.
+- View shop address, contact information, and opening hours.
+- Explore available services, prices, and durations.
 - Access appointment booking options.
 
 ### Service Provider
 
 - Register as a service provider.
 - Submit shop information during registration.
-- Associate shop information with a provider account.
 - Wait for admin approval before the shop becomes publicly available.
+- Access a dedicated provider dashboard.
+- View appointment statistics and sales information.
+- View and manage customer appointments.
+- Approve or reject pending appointments.
+- Update appointment status.
+- Add, edit, and delete services.
+- Update shop profile information.
+- Manage shop opening hours and off days.
+- Log out securely.
 
-### Admin
+### Admin & Approval Workflow
 
-- Separate admin login structure.
-- Foundation for managing users and service providers.
-- Provider approval workflow through the database.
+- Provider approval status is maintained in the database.
+- Only approved shops appear in the public shop listing.
+- The database structure supports managing users and service providers.
+- A complete admin management interface is still under development.
 
 ---
 
@@ -50,9 +65,9 @@ The project is being developed using **HTML, CSS, JavaScript, PHP, and MySQL**, 
 | HTML5 | Website structure |
 | CSS3 | Styling and responsive layouts |
 | JavaScript | Frontend functionality and interactivity |
-| PHP | Backend logic, authentication, and database operations |
+| PHP | Backend logic and server-side processing |
 | MySQL | Database management and data storage |
-| PDO | PHP database connectivity |
+| MySQLi | PHP and MySQL database connectivity |
 | XAMPP | Local development environment |
 | Git & GitHub | Version control and project hosting |
 
@@ -64,8 +79,10 @@ The project is being developed using **HTML, CSS, JavaScript, PHP, and MySQL**, 
 Queueless/
 │
 ├── css/
+│   ├── style.css
 │   ├── shops.css
-│   └── style.css
+│   ├── shop-details.css
+│   └── provider.css
 │
 ├── js/
 │   ├── auth.js
@@ -76,7 +93,15 @@ Queueless/
 │   ├── get-shops.php
 │   ├── login.php
 │   ├── register.php
-│   └── test-connection.php
+│   ├── logout.php
+│   └── shop-details.php
+│
+├── Rashed Musharof/
+│   ├── provider-dashboard.php
+│   ├── provider-appointments.php
+│   ├── provider-profile.php
+│   ├── provider-sales.php
+│   └── provider-services.php
 │
 ├── uploads/
 │   └── [uploaded shop images]
@@ -98,9 +123,15 @@ The PHP backend is responsible for:
 
 - Connecting the application to the MySQL database.
 - Processing customer and service provider registration.
-- Handling user login.
-- Retrieving shop information from the database.
-- Managing the relationship between user accounts and provider information.
+- Handling user authentication using PHP sessions.
+- Managing user logout.
+- Retrieving approved shops from the database.
+- Displaying individual shop details.
+- Retrieving available services.
+- Managing provider profiles and shop information.
+- Managing services offered by providers.
+- Handling appointment management operations.
+- Retrieving provider dashboard and sales information.
 
 ### Database (MySQL)
 
@@ -117,7 +148,19 @@ The main database tables include:
 | `appointments` | Stores appointment information |
 | `banners` | Stores promotional banner information |
 
-Provider information is connected to user accounts through `user_id`. This allows a service provider to have an account and a separate shop profile.
+Provider information is connected to user accounts through `user_id`. This allows each service provider to have an account and a separate shop profile.
+
+The `providers` table also maintains an approval status to control which shops are visible to customers.
+
+### Database Connectivity
+
+QueueLess uses **procedural MySQLi** for database connectivity and operations.
+
+The database connection is configured in:
+
+```text
+php/db.php
+```
 
 ---
 
@@ -129,6 +172,7 @@ QueueLess uses PHP and MySQL, so it should be run through a local server such as
 
 - [XAMPP](https://www.apachefriends.org/)
 - [Visual Studio Code](https://code.visualstudio.com/)
+- Git
 - A web browser
 
 ### Installation Steps
@@ -202,27 +246,37 @@ Make sure Apache and MySQL are running before accessing the website.
 
 **QueueLess is currently under active development.**
 
-The project has progressed from a frontend prototype to a PHP and MySQL-based web application.
+The project has progressed from a frontend prototype to a PHP and MySQL-based web application with customer authentication, dynamic shop listings, and provider management functionality.
 
 ### Currently Implemented
 
-- Frontend login interface.
-- Customer and service provider registration flow.
+- Customer and service provider registration.
 - PHP-based registration and login processing.
-- MySQL database connection using PDO.
-- Database integration for user and provider information.
+- MySQL database connectivity using procedural MySQLi.
+- User authentication and PHP session management.
+- Role-based provider and customer login handling.
 - Dynamic shop listing from the database.
 - Shop search and category filtering.
+- Individual shop details page.
+- Shop information and service display.
 - Provider approval status in the database.
+- Dedicated service provider dashboard.
+- Provider appointment management.
+- Provider profile management.
+- Service creation, editing, and deletion.
+- Provider sales information.
+- Logout functionality.
+- Shop image upload support.
 
 ### Under Development
 
-- Complete appointment booking system.
+- Complete customer appointment booking workflow.
 - Automatic token generation.
 - Real-time queue tracking.
-- Service provider dashboard.
-- Admin dashboard and management features.
-- Appointment approval, cancellation, and completion.
+- Dedicated customer dashboard.
+- Admin dashboard and management interface.
+- Appointment notifications and reminders.
+- Real-time appointment status updates.
 
 ---
 
@@ -230,11 +284,12 @@ The project has progressed from a frontend prototype to a PHP and MySQL-based we
 
 - Implement a complete appointment booking system.
 - Introduce automatic token generation and queue management.
-- Develop dedicated customer, provider, and admin dashboards.
+- Develop dedicated customer and admin dashboards.
 - Add appointment notifications and reminders.
 - Implement customer reviews and shop ratings.
-- Improve security and application performance.
+- Improve application security and performance.
 - Develop real-time appointment status updates.
+- Improve the overall user experience.
 
 ---
 
@@ -242,9 +297,9 @@ The project has progressed from a frontend prototype to a PHP and MySQL-based we
 
 **Ifteeboss**
 
-GitHub: [https://github.com/Ifteeboss](https://github.com/Ifteeboss)
+GitHub: https://github.com/Ifteeboss
 
-Project Repository: [https://github.com/Ifteeboss/Queueless](https://github.com/Ifteeboss/Queueless)
+Project Repository: https://github.com/Ifteeboss/Queueless
 
 ---
 

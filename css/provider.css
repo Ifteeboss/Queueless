@@ -1,7 +1,7 @@
 
 /* ==========================================
    QUEUELESS - PROVIDER SECTION
-   Uses the main QueueLess colour theme
+   Main QueueLess colour theme
 ========================================== */
 
 
@@ -34,8 +34,6 @@
     color: white;
 }
 
-/* QueueLess logo inside provider sidebar */
-
 .sidebar .brand {
     display: block;
     align-self: auto;
@@ -51,11 +49,8 @@
     background: none;
 }
 
-/* Sidebar navigation links */
-
 .sidebar a {
     display: block;
-
     padding: 12px 14px;
 
     color: #CCFBF1;
@@ -67,14 +62,10 @@
     transition: 0.2s;
 }
 
-/* Mouse hover */
-
 .sidebar a:hover {
     color: white;
     background: rgba(255, 255, 255, 0.10);
 }
-
-/* Active navigation link */
 
 .sidebar a.active {
     color: white;
@@ -162,7 +153,6 @@
 
 .stat b {
     display: block;
-
     margin-top: 10px;
 
     color: var(--text);
@@ -197,13 +187,11 @@
     gap: 8px;
 
     margin-bottom: 22px;
-
     border-bottom: 1px solid var(--border);
 }
 
 .tabs a {
     display: block;
-
     padding: 12px 18px;
 
     color: var(--muted);
@@ -266,6 +254,7 @@
     font-size: 14px;
 
     border-top: 1px solid #E2E8F0;
+    vertical-align: top;
 }
 
 .main table tr:hover td {
@@ -288,28 +277,20 @@
     border-radius: 20px;
 }
 
-/* Pending */
-
 .badge.pending {
     color: #92400E;
     background: #FEF3C7;
 }
-
-/* Approved */
 
 .badge.approved {
     color: #166534;
     background: #DCFCE7;
 }
 
-/* Completed */
-
 .badge.completed {
     color: #1E40AF;
     background: #DBEAFE;
 }
-
-/* Rejected */
 
 .badge.rejected {
     color: #991B1B;
@@ -353,8 +334,6 @@
     background: var(--dark);
 }
 
-/* Small buttons */
-
 .main .btn-small {
     min-height: 32px;
     padding: 7px 12px;
@@ -362,8 +341,6 @@
 
     font-size: 12px;
 }
-
-/* Danger button */
 
 .main .btn-danger {
     color: white;
@@ -373,8 +350,6 @@
 .main .btn-danger:hover {
     background: #B91C1C;
 }
-
-/* Outline button */
 
 .main .btn-outline {
     color: var(--primary);
@@ -403,8 +378,6 @@
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
-/* Form labels */
-
 .main .form-box label,
 .main .card label {
     display: block;
@@ -417,16 +390,16 @@
     font-weight: 600;
 }
 
-/* Form input fields */
-
 .main .form-box input,
 .main .form-box select,
+.main .form-box textarea,
 .main .card input,
-.main .card select {
+.main .card select,
+.main .card textarea {
     width: 100%;
-    height: 44px;
 
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 10px 12px;
 
     color: var(--text);
     background: white;
@@ -438,19 +411,23 @@
     font-size: 14px;
 }
 
-/* Focus effect */
+.main .form-box textarea,
+.main .card textarea {
+    min-height: 90px;
+    resize: vertical;
+}
 
 .main .form-box input:focus,
 .main .form-box select:focus,
+.main .form-box textarea:focus,
 .main .card input:focus,
-.main .card select:focus {
+.main .card select:focus,
+.main .card textarea:focus {
     outline: none;
 
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
 }
-
-/* Save buttons */
 
 .main .form-box button,
 .main .card button {
@@ -477,8 +454,6 @@
     border-radius: var(--radius);
 }
 
-/* Individual bar */
-
 .bars div {
     display: flex;
     align-items: flex-end;
@@ -499,15 +474,198 @@
     font-weight: 600;
 }
 
-/* Bar hover */
-
 .bars div:hover {
     background: var(--dark);
 }
 
 
 /* ==========================================
-   13. RESPONSIVE DESIGN
+   13. TOKEN SYSTEM
+========================================== */
+
+/* Customer token number */
+
+.token-number {
+    display: inline-block;
+
+    padding: 7px 13px;
+
+    color: #0F766E;
+    background: #CCFBF1;
+
+    border: 1px solid #99F6E4;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* Token update form */
+
+.token-update-form {
+    min-width: 170px;
+    max-width: 240px;
+
+    margin-bottom: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.token-update-form label {
+    display: block;
+
+    margin: 5px 0 2px;
+
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.token-update-form input,
+.token-update-form textarea {
+    width: 100%;
+    min-height: 38px;
+
+    padding: 9px 10px;
+
+    color: var(--text);
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.token-update-form textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.token-update-form input:focus,
+.token-update-form textarea:focus {
+    outline: none;
+
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.token-update-form button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+
+/* Provider message notification */
+
+.appointment-message {
+    margin: 15px 0;
+    padding: 12px 15px;
+
+    color: #166534;
+    background: #DCFCE7;
+
+    border: 1px solid #86EFAC;
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Estimated time display */
+
+.estimated-time {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    color: #075985;
+    background: #E0F2FE;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Token information heading */
+
+.token-section-title {
+    margin: 25px 0 15px;
+
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   14. SERVICE SECTION
+========================================== */
+
+.service-type-note {
+    background: #f0fdfa;
+    color: #0f766e;
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin: 20px 0;
+}
+
+.service-message {
+    background: #e0f2fe;
+    color: #075985;
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.service-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 650px;
+    margin: 20px 0;
+}
+
+.service-form-card h2 {
+    margin-bottom: 20px;
+}
+
+.service-form-card label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+}
+
+.service-form-card input,
+.service-form-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.service-form-card button {
+    margin-top: 20px;
+}
+
+.section-title {
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   15. RESPONSIVE DESIGN
 ========================================== */
 
 /* Tablet */
@@ -587,6 +745,10 @@
         padding: 12px;
     }
 
+    .token-update-form {
+        min-width: 150px;
+    }
+
 }
 
 
@@ -596,6 +758,15 @@
 
     .stats {
         grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 12px;
+    }
+
+    .main .card,
+    .main .form-box {
+        padding: 16px;
     }
 
 }

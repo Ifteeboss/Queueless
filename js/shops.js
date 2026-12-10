@@ -8,15 +8,10 @@ let selectedCategory = "All";
 
 // Get HTML elements
 let shopContainer = document.getElementById("shopContainer");
-
 let searchInput = document.getElementById("searchInput");
-
 let searchButton = document.getElementById("searchButton");
-
 let categoryButtons = document.querySelectorAll(".category-btn");
-
 let resultCount = document.getElementById("resultCount");
-
 let noResult = document.getElementById("noResult");
 
 
@@ -118,6 +113,10 @@ function displayShops(shopList)
         let currentShop = shopList[i];
 
 
+        // Get provider ID
+        let providerId = encodeURIComponent(currentShop.provider_id);
+
+
         // Create shop card
         let shopCard = document.createElement("div");
 
@@ -163,14 +162,11 @@ function displayShops(shopList)
                 hoursText +
             '</p>' +
 
+            // Booking button
             '<div class="shop-buttons">' +
 
-                '<a href="./php/shop-details.php?shop=' +
-                    encodeURIComponent(currentShop.provider_id) +
-                '">' +
-
-                    'View Details' +
-
+                '<a href="./php/book.php?shop=' + providerId + '" class="book-btn">' +
+                    'Book Now' +
                 '</a>' +
 
             '</div>';
@@ -227,7 +223,19 @@ function searchShops()
         {
             matchesCategory = true;
         }
-        else if (currentShop.category == selectedCategory)
+        else if (selectedCategory == "More")
+        {
+            // More means categories other than the main three
+            if (
+                categoryName != "barber" &&
+                categoryName != "doctor" &&
+                categoryName != "dentist"
+            )
+            {
+                matchesCategory = true;
+            }
+        }
+        else if (categoryName == selectedCategory.toLowerCase())
         {
             matchesCategory = true;
         }

@@ -3,7 +3,7 @@
 
 **QueueLess** is a web-based appointment and queue management platform designed to make visiting service shops easier and more convenient.
 
-Instead of waiting in long queues, customers can explore available shops, view shop information, check available services, and access appointment booking options.
+Instead of waiting in long queues, customers can explore available shops and access appointment booking options.
 
 The platform aims to save customers' time while helping service providers manage their shops and appointments more efficiently.
 
@@ -25,7 +25,7 @@ The project is being developed using **HTML, CSS, JavaScript, PHP, and MySQL**, 
 - Browse available shops stored in the database.
 - Search shops by name.
 - Filter shops by category, such as Barber, Doctor, Dentist, and others.
-- View shop details and available services.
+- View shop names, categories, and opening hours.
 - Access appointment booking options.
 
 ### Service Provider
@@ -64,7 +64,6 @@ The project is being developed using **HTML, CSS, JavaScript, PHP, and MySQL**, 
 Queueless/
 │
 ├── css/
-│   ├── shop-details.css
 │   ├── shops.css
 │   └── style.css
 │
@@ -77,7 +76,6 @@ Queueless/
 │   ├── get-shops.php
 │   ├── login.php
 │   ├── register.php
-│   ├── shop-details.php
 │   └── test-connection.php
 │
 ├── uploads/
@@ -102,7 +100,6 @@ The PHP backend is responsible for:
 - Processing customer and service provider registration.
 - Handling user login.
 - Retrieving shop information from the database.
-- Displaying individual shop details.
 - Managing the relationship between user accounts and provider information.
 
 ### Database (MySQL)
@@ -216,7 +213,6 @@ The project has progressed from a frontend prototype to a PHP and MySQL-based we
 - Database integration for user and provider information.
 - Dynamic shop listing from the database.
 - Shop search and category filtering.
-- Individual shop details page using PHP.
 - Provider approval status in the database.
 
 ### Under Development

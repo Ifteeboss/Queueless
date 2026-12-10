@@ -9,7 +9,7 @@ include("../php/db.php");
 // Check provider login
 if (!isset($_SESSION["user"]) || $_SESSION["user"]["role"] != "provider")
 {
-    header("Location:   ../login.html");
+    header("Location: ../login.html");
     exit;
 }
 
@@ -34,16 +34,25 @@ else
 }
 
 
-// Update appointment status
+// Initialize message
 $message = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST")
+
+// Update appointment status
+if (
+    $_SERVER["REQUEST_METHOD"] == "POST" &&
+    isset($_POST["update_status"])
+)
 {
     $appointmentId = (int)$_POST["appointment_id"];
     $newStatus = $_POST["status"];
 
-    if ($newStatus == "approved" || $newStatus == "rejected" ||
-        $newStatus == "completed" || $newStatus == "no_show")
+    if (
+        $newStatus == "approved" ||
+        $newStatus == "rejected" ||
+        $newStatus == "completed" ||
+        $newStatus == "no_show"
+    )
     {
         $newStatus = mysqli_real_escape_string($conn, $newStatus);
 
@@ -60,6 +69,73 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
         {
             $message = "Unable to update appointment.";
         }
+    }
+}
+
+
+// Update expected time and provider message
+if (
+    $_SERVER["REQUEST_METHOD"] == "POST" &&
+    isset($_POST["send_update"])
+)
+{
+    $appointmentId = (int)$_POST["appointment_id"];
+
+    $estimatedTime = mysqli_real_escape_string(
+        $conn,
+        $_POST["estimated_time"]
+    );
+
+    $providerMessage = mysqli_real_escape_string(
+        $conn,
+        $_POST["provider_message"]
+    );
+
+
+    // Check that this appointment belongs to this provider
+    $sql = "SELECT appointment_id
+            FROM appointments
+            WHERE appointment_id = $appointmentId
+            AND provider_id = $providerId";
+
+    $checkResult = mysqli_query($conn, $sql);
+
+
+    if ($checkResult && mysqli_num_rows($checkResult) == 1)
+    {
+        if (
+            !preg_match("/^([01]\d|2[0-3]):[0-5]\d$/", $estimatedTime)
+        )
+        {
+            $message = "Please enter a valid expected time.";
+        }
+        else if (trim($providerMessage) == "")
+        {
+            $message = "Please write a message for the customer.";
+        }
+        else
+        {
+            $estimatedTime = $estimatedTime . ":00";
+
+            $sql = "UPDATE appointments
+                    SET estimated_time = '$estimatedTime',
+                        provider_message = '$providerMessage'
+                    WHERE appointment_id = $appointmentId
+                    AND provider_id = $providerId";
+
+            if (mysqli_query($conn, $sql))
+            {
+                $message = "Expected time and message sent successfully.";
+            }
+            else
+            {
+                $message = "Unable to send the update.";
+            }
+        }
+    }
+    else
+    {
+        $message = "Appointment not found.";
     }
 }
 
@@ -87,12 +163,14 @@ else
 }
 
 
-
 // Get appointments
 $sql = "SELECT
             appointments.appointment_id,
             appointments.appointment_date,
             appointments.start_time,
+            appointments.token_number,
+            appointments.estimated_time,
+            appointments.provider_message,
             appointments.status,
             users.full_name,
             services.name AS service_name
@@ -104,9 +182,10 @@ $sql = "SELECT
         WHERE appointments.provider_id = $providerId
         AND $condition
         ORDER BY appointments.appointment_date DESC,
-                 appointments.start_time DESC";
+                 appointments.token_number ASC,
+                 appointments.start_time ASC";
 
-       $result = mysqli_query($conn, $sql);
+$result = mysqli_query($conn, $sql);
 
 ?>
 
@@ -114,13 +193,16 @@ $sql = "SELECT
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Appointments - QueueLess</title>
- 
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/provider.css">
+
+</head>
 
 <body>
 
@@ -155,7 +237,9 @@ $sql = "SELECT
 
             <?php if ($message != "") { ?>
 
-                <p><?php echo htmlspecialchars($message); ?></p>
+                <p class="appointment-message">
+                    <?php echo htmlspecialchars($message); ?>
+                </p>
 
             <?php } ?>
 
@@ -163,13 +247,19 @@ $sql = "SELECT
             <div class="tabs">
 
                 <a class="<?php echo ($tab == 'pending') ? 'active' : ''; ?>"
-                   href="provider-appointments.php?tab=pending">Pending</a>
+                   href="provider-appointments.php?tab=pending">
+                    Pending
+                </a>
 
                 <a class="<?php echo ($tab == 'approved') ? 'active' : ''; ?>"
-                   href="provider-appointments.php?tab=approved">Approved</a>
+                   href="provider-appointments.php?tab=approved">
+                    Approved
+                </a>
 
                 <a class="<?php echo ($tab == 'all') ? 'active' : ''; ?>"
-                   href="provider-appointments.php?tab=all">All</a>
+                   href="provider-appointments.php?tab=all">
+                    All
+                </a>
 
             </div>
 
@@ -179,9 +269,11 @@ $sql = "SELECT
                 <table>
 
                     <tr>
+                        <th>Token</th>
                         <th>Customer</th>
                         <th>Service</th>
-                        <th>Date and time</th>
+                        <th>Date</th>
+                        <th>Expected Time</th>
                         <th>Status</th>
                         <th>Action</th>
                     </tr>
@@ -198,39 +290,133 @@ $sql = "SELECT
                     <tr>
 
                         <td>
+                            <?php
+                            if ($row["token_number"] != null)
+                            {
+                                echo "T-" . str_pad(
+                                    $row["token_number"],
+                                    3,
+                                    "0",
+                                    STR_PAD_LEFT
+                                );
+                            }
+                            else
+                            {
+                                echo "-";
+                            }
+                            ?>
+                        </td>
+
+
+                        <td>
                             <?php echo htmlspecialchars($row["full_name"]); ?>
                         </td>
+
 
                         <td>
                             <?php echo htmlspecialchars($row["service_name"]); ?>
                         </td>
 
+
+                        <td>
+                            <?php echo date("D d M", strtotime($row["appointment_date"])); ?>
+
+                            <?php if ($row["start_time"] != null) { ?>
+
+                                <br>
+
+                                <?php echo date("g:i A", strtotime($row["start_time"])); ?>
+
+                            <?php } ?>
+                        </td>
+
+
                         <td>
                             <?php
-                            echo date("D d M", strtotime($row["appointment_date"]));
-                            echo ", ";
-                            echo date("g:i A", strtotime($row["start_time"]));
+                            if ($row["estimated_time"] != null)
+                            {
+                                echo date("g:i A", strtotime($row["estimated_time"]));
+                            }
+                            else
+                            {
+                                echo "Not set";
+                            }
                             ?>
                         </td>
 
+
                         <td>
+
                             <span class="badge <?php echo htmlspecialchars($row["status"]); ?>">
                                 <?php echo htmlspecialchars(ucfirst($row["status"])); ?>
                             </span>
+
                         </td>
 
+
                         <td>
+
+                            <!-- Update expected time and message -->
+
+                            <?php if (
+                                $row["status"] == "pending" ||
+                                $row["status"] == "approved"
+                            ) { ?>
+
+                                <form method="POST" class="token-update-form">
+
+                                    <input type="hidden"
+                                           name="appointment_id"
+                                           value="<?php echo $row["appointment_id"]; ?>">
+
+                                    <label>Expected Time</label>
+
+                                    <input type="time"
+                                           name="estimated_time"
+                                           value="<?php
+                                           if ($row["estimated_time"] != null)
+                                           {
+                                               echo date("H:i", strtotime($row["estimated_time"]));
+                                           }
+                                           ?>"
+                                           required>
+
+                                    <label>Message</label>
+
+                                    <textarea name="provider_message"
+                                              rows="3"
+                                              required><?php
+                                        echo htmlspecialchars($row["provider_message"] ?? "");
+                                    ?></textarea>
+
+                                    <button type="submit"
+                                            name="send_update"
+                                            class="btn btn-small">
+                                        Send Update
+                                    </button>
+
+                                </form>
+
+                            <?php } ?>
+
+
+                            <!-- Approve and Reject -->
 
                             <?php if ($row["status"] == "pending") { ?>
 
                                 <form method="POST" style="display:inline">
 
-                                    <input type="hidden" name="appointment_id"
+                                    <input type="hidden"
+                                           name="appointment_id"
                                            value="<?php echo $row["appointment_id"]; ?>">
 
-                                    <input type="hidden" name="status" value="approved">
+                                    <input type="hidden"
+                                           name="status"
+                                           value="approved">
 
-                                    <button class="btn btn-small" type="submit">
+                                    <button class="btn btn-small"
+                                            type="submit"
+                                            name="update_status">
                                         Approve
                                     </button>
 
@@ -239,12 +425,17 @@ $sql = "SELECT
 
                                 <form method="POST" style="display:inline">
 
-                                    <input type="hidden" name="appointment_id"
+                                    <input type="hidden"
+                                           name="appointment_id"
                                            value="<?php echo $row["appointment_id"]; ?>">
 
-                                    <input type="hidden" name="status" value="rejected">
+                                    <input type="hidden"
+                                           name="status"
+                                           value="rejected">
 
-                                    <button class="btn btn-small btn-danger" type="submit">
+                                    <button class="btn btn-small btn-danger"
+                                            type="submit"
+                                            name="update_status">
                                         Reject
                                     </button>
 
@@ -253,16 +444,23 @@ $sql = "SELECT
                             <?php } ?>
 
 
+                            <!-- Complete and No-show -->
+
                             <?php if ($row["status"] == "approved") { ?>
 
                                 <form method="POST" style="display:inline">
 
-                                    <input type="hidden" name="appointment_id"
+                                    <input type="hidden"
+                                           name="appointment_id"
                                            value="<?php echo $row["appointment_id"]; ?>">
 
-                                    <input type="hidden" name="status" value="completed">
+                                    <input type="hidden"
+                                           name="status"
+                                           value="completed">
 
-                                    <button class="btn btn-small" type="submit">
+                                    <button class="btn btn-small"
+                                            type="submit"
+                                            name="update_status">
                                         Completed
                                     </button>
 
@@ -271,12 +469,17 @@ $sql = "SELECT
 
                                 <form method="POST" style="display:inline">
 
-                                    <input type="hidden" name="appointment_id"
+                                    <input type="hidden"
+                                           name="appointment_id"
                                            value="<?php echo $row["appointment_id"]; ?>">
 
-                                    <input type="hidden" name="status" value="no_show">
+                                    <input type="hidden"
+                                           name="status"
+                                           value="no_show">
 
-                                    <button class="btn btn-small btn-danger" type="submit">
+                                    <button class="btn btn-small btn-danger"
+                                            type="submit"
+                                            name="update_status">
                                         No-show
                                     </button>
 
@@ -296,7 +499,7 @@ $sql = "SELECT
                     ?>
 
                     <tr>
-                        <td colspan="5">No appointments found.</td>
+                        <td colspan="7">No appointments found.</td>
                     </tr>
 
                     <?php

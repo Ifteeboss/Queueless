@@ -58,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                 
                 if ($row["role"] == "provider")
                { 
-               header("Location: ../Rashed%20Musharof.../provider-dashboard.php");
+               header("Location: ../Rashed%20Musharof/provider-dashboard.php");
                exit;
                }
                 else if($row["role"] == "customer")

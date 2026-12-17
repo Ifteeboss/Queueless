@@ -1,4 +1,8 @@
 
+/* =================================
+   GLOBAL
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,23 +11,26 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background: #ffffff;
+    background: #f8fafc;
     color: #172033;
+    line-height: 1.5;
 }
 
 
-/* Navbar */
+/* =================================
+   NAVBAR
+================================= */
 
 .navbar {
     width: 100%;
-    background: #0f766e;
-    color: white;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 .navbar-content {
     max-width: 1200px;
+    min-height: 66px;
     margin: auto;
-    min-height: 62px;
     padding: 0 24px;
 
     display: flex;
@@ -32,7 +39,7 @@ body {
 }
 
 .logo {
-    color: white;
+    color: #0f766e;
     font-size: 21px;
     font-weight: 800;
     text-decoration: none;
@@ -41,18 +48,24 @@ body {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 22px;
     font-size: 13px;
 }
 
 .nav-links a {
-    color: white;
+    color: #475569;
     text-decoration: none;
     font-weight: 600;
 }
 
+.nav-links a:hover {
+    color: #0f766e;
+}
 
-/* Main Layout */
+
+/* =================================
+   BOOKING LAYOUT
+================================= */
 
 .booking-container {
     max-width: 1100px;
@@ -62,8 +75,8 @@ body {
 
 .booking-layout {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 24px;
     align-items: start;
 }
 
@@ -72,42 +85,52 @@ body {
 }
 
 
-/* Shop Information */
+/* =================================
+   SHOP INFORMATION
+================================= */
 
 .shop-info {
-    background: #f0f4f8;
-    border: 1px solid #d3dce7;
-    padding: 22px;
-    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
 }
 
 .shop-info h1 {
     font-size: 22px;
-    margin-bottom: 8px;
+    font-weight: 700;
+    margin-bottom: 6px;
 }
 
 .shop-info p {
     font-size: 13px;
-    color: #53647e;
+    color: #64748b;
 }
 
 
-/* Booking Card */
+/* =================================
+   BOOKING CARD
+================================= */
 
 .booking-card {
-    background: white;
-    border: 1px solid #d2dce8;
-    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
     margin-bottom: 20px;
 }
 
 .booking-card h2 {
-    font-size: 17px;
+    font-size: 16px;
+    font-weight: 700;
     margin-bottom: 18px;
 }
 
 
-/* Service Selection */
+/* =================================
+   SERVICE SELECTION
+================================= */
 
 .service-list {
     display: flex;
@@ -127,11 +150,15 @@ body {
 .service-option span {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
+
     padding: 15px;
-    border: 1px solid #d2dce8;
-    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+
     font-size: 14px;
+    transition: 0.2s;
 }
 
 .service-option small {
@@ -140,8 +167,9 @@ body {
 }
 
 .service-option input:checked + span {
-    background: #ccfbf1;
-    border: 1px solid #0f766e;
+    background: #f0fdfa;
+    border-color: #0f766e;
+    color: #115e59;
 }
 
 .service-option:hover span {
@@ -149,24 +177,126 @@ body {
 }
 
 
-/* Booking Summary */
+/* =================================
+   DATE SELECTION
+================================= */
+
+.booking-container input[type="date"] {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #172033;
+
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.booking-container input[type="date"]:focus {
+    border-color: #0f766e;
+}
+
+
+/* =================================
+   AVAILABLE TIME SLOTS
+================================= */
+
+.available-times {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.available-times label {
+    display: block;
+    cursor: pointer;
+}
+
+.available-times input {
+    display: none;
+}
+
+.available-times span {
+    display: block;
+    padding: 12px 8px;
+
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #475569;
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    transition: 0.2s;
+}
+
+.available-times label:hover span {
+    border-color: #0f766e;
+    color: #0f766e;
+    background: #f8fffe;
+}
+
+.available-times input:checked + span {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+}
+
+
+/* =================================
+   BOOKING SUMMARY
+================================= */
 
 .summary-card {
-    border: 1px solid #d2dce8;
-    background: white;
-    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
+
+    position: sticky;
+    top: 20px;
 }
 
 .summary-card h2 {
-    font-size: 18px;
-    margin-bottom: 22px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
 }
 
 .summary-card p {
     font-size: 13px;
-    margin-bottom: 17px;
-    line-height: 1.5;
+    color: #475569;
+    margin-bottom: 15px;
+    line-height: 1.6;
 }
+
+.booking-summary-details {
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.booking-summary-details p {
+    margin-bottom: 10px;
+}
+
+.booking-summary-details p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   CONFIRM BUTTON
+================================= */
 
 .confirm-button {
     width: 100%;
@@ -174,16 +304,26 @@ body {
     padding: 14px;
 
     border: none;
-    background: #0f766e;
-    color: white;
+    border-radius: 8px;
 
+    background: #0f766e;
+    color: #ffffff;
+
+    font-family: inherit;
     font-size: 14px;
     font-weight: 700;
+
     cursor: pointer;
+    transition: 0.2s;
 }
 
 .confirm-button:hover {
     background: #115e59;
+}
+
+.confirm-button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
 }
 
 .booking-status {
@@ -193,15 +333,21 @@ body {
 }
 
 
-/* Token Confirmation */
+/* =================================
+   CONFIRMATION CARD
+   (Old token class names retained
+   for compatibility with existing HTML)
+================================= */
 
 .token-card {
     max-width: 650px;
     margin: 30px auto;
     padding: 35px;
 
-    border: 1px solid #d2dce8;
-    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+
+    background: #ffffff;
     text-align: center;
 }
 
@@ -222,16 +368,21 @@ body {
 .confirmed-label {
     display: inline-block;
     padding: 8px 16px;
+
     background: #dcfce7;
     color: #166534;
+
+    border-radius: 6px;
     font-size: 12px;
     font-weight: 700;
 }
 
 .token-details {
-    margin-top: 30px;
+    margin-top: 25px;
     padding: 20px;
+
     background: #f8fafc;
+    border-radius: 8px;
     text-align: left;
 }
 
@@ -239,6 +390,7 @@ body {
     display: flex;
     justify-content: space-between;
     gap: 15px;
+
     margin-bottom: 14px;
     font-size: 13px;
 }
@@ -250,7 +402,9 @@ body {
 .provider-note {
     margin-top: 20px;
     padding: 18px;
-    background: #ccfbf1;
+
+    background: #f0fdfa;
+    border-radius: 8px;
     text-align: left;
 }
 
@@ -270,8 +424,11 @@ body {
     display: inline-block;
     margin-top: 25px;
     padding: 13px 22px;
+
     background: #0f766e;
-    color: white;
+    color: #ffffff;
+
+    border-radius: 8px;
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
@@ -282,11 +439,14 @@ body {
 }
 
 
-/* Messages */
+/* =================================
+   MESSAGES
+================================= */
 
 .message {
     padding: 13px 16px;
     margin-bottom: 20px;
+    border-radius: 7px;
     font-size: 13px;
 }
 
@@ -303,26 +463,33 @@ body {
 }
 
 
-/* Not Found */
+/* =================================
+   NOT FOUND
+================================= */
 
 .not-found {
     max-width: 600px;
     margin: 100px auto;
-    text-align: center;
     padding: 25px;
+    text-align: center;
 }
 
 .not-found a {
     display: inline-block;
     margin-top: 20px;
     padding: 12px 20px;
+
     background: #0f766e;
-    color: white;
+    color: #ffffff;
+
+    border-radius: 7px;
     text-decoration: none;
 }
 
 
-/* Responsive Design */
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 750px) {
 
@@ -331,7 +498,12 @@ body {
     }
 
     .summary-card {
+        position: static;
         order: -1;
+    }
+
+    .available-times {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .token-card {
@@ -341,8 +513,8 @@ body {
     .token-card h1 {
         font-size: 45px;
     }
-
 }
+
 
 @media (max-width: 450px) {
 
@@ -356,8 +528,24 @@ body {
     }
 
     .nav-links {
-        gap: 8px;
+        gap: 9px;
         font-size: 11px;
+    }
+
+    .booking-card,
+    .shop-info,
+    .summary-card {
+        padding: 17px;
+    }
+
+    .available-times {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .available-times span {
+        padding: 12px 5px;
+        font-size: 12px;
     }
 
     .token-details p {

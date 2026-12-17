@@ -3,7 +3,12 @@
 
 include("db.php");
 
+// Turn off MySQLi automatic exceptions
+mysqli_report(MYSQLI_REPORT_OFF);
+
+
 // Initialize variables
+
 $message = "";
 $success = false;
 $registeredRole = "";
@@ -24,11 +29,12 @@ $storedImage = "";
 
 
 // Get all categories from database
+
 $sql = "SELECT * FROM categories ORDER BY category_id";
 
 $categoryQuery = mysqli_query($conn, $sql);
 
-$categories = [];
+$categories = array();
 
 if ($categoryQuery)
 {
@@ -40,9 +46,11 @@ if ($categoryQuery)
 
 
 // Check whether the form is submitted
+
 if ($_SERVER["REQUEST_METHOD"] == "POST")
 {
     // Get form information
+
     $name = trim($_POST["name"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $phone = trim($_POST["phone"] ?? "");
@@ -52,7 +60,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
     $role = $_POST["role"] ?? "customer";
 
+
     // Get shop information
+
     $shopName = trim($_POST["shopName"] ?? "");
     $categoryId = (int)($_POST["category"] ?? 0);
     $area = trim($_POST["area"] ?? "");
@@ -60,36 +70,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
     // Check required information
+
     if ($name == "" || ($email == "" && $phone == "") || $password == "")
     {
         $message = "Please fill in the required information.";
     }
 
     // Check email format
+
     else if ($email != "" && !filter_var($email, FILTER_VALIDATE_EMAIL))
     {
         $message = "Please enter a valid email address.";
     }
 
     // Check password length
+
     else if (strlen($password) < 4)
     {
         $message = "Password must contain at least 4 characters.";
     }
 
     // Check password confirmation
+
     else if ($password != $confirmPassword)
     {
         $message = "Passwords do not match.";
     }
 
     // Check account role
+
     else if ($role != "customer" && $role != "provider")
     {
         $message = "Invalid account role.";
     }
 
     // Check provider information
+
     else if ($role == "provider" &&
             ($shopName == "" || $categoryId < 1 || $area == "" || $address == ""))
     {
@@ -99,19 +115,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
     else
     {
         // Start database transaction
+
         mysqli_begin_transaction($conn);
 
+
         // Convert password into a secure hash
+
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
+
         // Protect values before using them in SQL
+
         $name = mysqli_real_escape_string($conn, $name);
         $email = mysqli_real_escape_string($conn, $email);
         $phone = mysqli_real_escape_string($conn, $phone);
+
         $hashedPassword = mysqli_real_escape_string($conn, $hashedPassword);
+
         $role = mysqli_real_escape_string($conn, $role);
 
+
         // Handle empty email and phone
+
         if ($email == "")
         {
             $emailValue = "NULL";
@@ -132,6 +157,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
         // Insert user information into users table
+
         $sql = "INSERT INTO users
                 (full_name, email, phone, password_hash, role)
                 VALUES
@@ -141,20 +167,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
         // Check whether user information was inserted
+
         if ($result)
         {
             // Get newly created user ID
+
             $userId = mysqli_insert_id($conn);
 
 
             // Check whether the user is a provider
+
             if ($role == "provider")
             {
                 // Initialize shop image path
+
                 $imagePath = "NULL";
 
 
                 // Check whether an image was uploaded
+
                 if (isset($_FILES["shopImage"]) &&
                     $_FILES["shopImage"]["error"] != UPLOAD_ERR_NO_FILE)
                 {
@@ -162,12 +193,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
                     // Check image upload error
+
                     if ($image["error"] != UPLOAD_ERR_OK)
                     {
                         $message = "Image upload failed. Please try a smaller file.";
                     }
 
                     // Check image size (20 MB maximum)
+
                     else if ($image["size"] > 20 * 1024 * 1024)
                     {
                         $message = "Shop image must be under 20 MB.";
@@ -176,22 +209,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                     else
                     {
                         // Check actual image file type
+
                         $fileInfo = new finfo(FILEINFO_MIME_TYPE);
 
                         $mimeType = $fileInfo->file($image["tmp_name"]);
 
 
                         // Allowed image extensions
-                        $extensions = [
+
+                        $extensions = array(
                             "image/jpeg" => "jpg",
                             "image/png" => "png",
                             "image/gif" => "gif",
                             "image/webp" => "webp",
                             "image/avif" => "avif"
-                        ];
+                        );
 
 
                         // Check whether image type is allowed
+
                         if ($mimeType == false || !isset($extensions[$mimeType]))
                         {
                             $message = "Please upload a JPG, PNG, GIF, WEBP, or AVIF image.";
@@ -199,23 +235,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                         else
                         {
                             // Generate a unique image name
+
                             $filename = bin2hex(random_bytes(16)) . "." . $extensions[$mimeType];
 
+
                             // Set image upload location
+
                             $uploadFolder = dirname(__DIR__) . DIRECTORY_SEPARATOR . "uploads";
 
+
                             // Create uploads folder if it does not exist
+
                             if (!is_dir($uploadFolder))
                             {
                                 mkdir($uploadFolder, 0755, true);
                             }
 
+
                             $storedImage = $uploadFolder . DIRECTORY_SEPARATOR . $filename;
 
+
                             // Move uploaded image into uploads folder
+
                             if (move_uploaded_file($image["tmp_name"], $storedImage))
                             {
                                 // Save relative image path
+
                                 $imagePath = "'uploads/" . $filename . "'";
                             }
                             else
@@ -228,14 +273,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 
                 // Insert provider information if there is no image error
+
                 if ($message == "")
                 {
                     // Protect shop information
+
                     $shopName = mysqli_real_escape_string($conn, $shopName);
                     $area = mysqli_real_escape_string($conn, $area);
                     $address = mysqli_real_escape_string($conn, $address);
 
+
                     // Insert provider information into providers table
+
                     $sql = "INSERT INTO providers
                             (user_id, category_id, shop_name, area, address, image)
                             VALUES
@@ -243,18 +292,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
                     $providerResult = mysqli_query($conn, $sql);
 
+
                     if (!$providerResult)
                     {
                         $message = "Provider registration failed.";
+
+                        error_log(mysqli_error($conn));
                     }
                 }
             }
 
 
             // Check whether registration was successful
+
             if ($message == "")
             {
                 // Save all database changes
+
                 mysqli_commit($conn);
 
                 $success = true;
@@ -264,9 +318,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             else
             {
                 // Cancel database changes
+
                 mysqli_rollback($conn);
 
+
                 // Remove uploaded image if registration failed
+
                 if ($storedImage != "" && is_file($storedImage))
                 {
                     unlink($storedImage);
@@ -275,20 +332,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
         }
         else
         {
-            // Get database error number
+            // Get database error information
+
             $errorNumber = mysqli_errno($conn);
 
+            $errorMessage = mysqli_error($conn);
+
+
             // Cancel database changes
+
             mysqli_rollback($conn);
 
+
             // Check duplicate value error
+
             if ($errorNumber == 1062)
             {
-                $message = "This email or another unique value may already be registered.";
+                if (strpos($errorMessage, "unique_phone") !== false)
+                {
+                    $message = "This phone number is already registered.";
+                }
+                else if (strpos($errorMessage, "unique_email") !== false)
+                {
+                    $message = "This email address is already registered.";
+                }
+                else if (strpos($errorMessage, "uq_users_phone") !== false)
+                {
+                    $message = "This phone number is already registered.";
+                }
+                else
+                {
+                    $message = "This email or phone number is already registered.";
+                }
             }
             else
             {
-                error_log(mysqli_error($conn));
+                error_log($errorMessage);
 
                 $message = "Registration failed. Please try again.";
             }
@@ -297,6 +376,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 }
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -317,6 +397,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
 <body>
 
+
     <header class="topbar">
 
         <a href="../shops.html" class="logo">QueueLess</a>
@@ -333,6 +414,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             <?php
 
             // Check registration result
+
             if ($success == true)
             {
 

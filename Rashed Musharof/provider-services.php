@@ -7,6 +7,7 @@ include("../php/db.php");
 
 
 // Check provider login
+
 if (!isset($_SESSION["user"]) || $_SESSION["user"]["role"] != "provider")
 {
     header("Location: ../login.html");
@@ -15,17 +16,22 @@ if (!isset($_SESSION["user"]) || $_SESSION["user"]["role"] != "provider")
 
 
 // Get user ID
+
 $userId = (int)$_SESSION["user"]["id"];
 
 
 // Get provider information
+
 $sql = "SELECT
             providers.provider_id,
             providers.shop_name,
             categories.name AS category
+
         FROM providers
+
         INNER JOIN categories
             ON providers.category_id = categories.category_id
+
         WHERE providers.user_id = $userId";
 
 $result = mysqli_query($conn, $sql);
@@ -33,6 +39,7 @@ $result = mysqli_query($conn, $sql);
 if ($result && mysqli_num_rows($result) == 1)
 {
     $provider = mysqli_fetch_assoc($result);
+
     $providerId = (int)$provider["provider_id"];
 }
 else
@@ -42,6 +49,7 @@ else
 
 
 // Initialize variables
+
 $message = "";
 
 $serviceId = 0;
@@ -50,7 +58,10 @@ $price = "";
 $duration = "";
 
 
-// Delete service
+// --------------------------------
+// DELETE SERVICE
+// --------------------------------
+
 if (isset($_POST["delete_service"]))
 {
     $serviceId = (int)$_POST["service_id"];
@@ -70,15 +81,22 @@ if (isset($_POST["delete_service"]))
 }
 
 
-// Save service
+// --------------------------------
+// SAVE SERVICE
+// --------------------------------
+
 if (isset($_POST["save_service"]))
 {
     $serviceId = (int)$_POST["service_id"];
 
     $serviceName = trim($_POST["service_name"]);
+
     $price = ($_POST["price"] == "") ? 0 : (float)$_POST["price"];
+
     $duration = ($_POST["duration"] == "") ? 0 : (int)$_POST["duration"];
 
+
+    // Validate service information
 
     if ($serviceName == "")
     {
@@ -97,20 +115,30 @@ if (isset($_POST["save_service"]))
         $serviceName = mysqli_real_escape_string($conn, $serviceName);
 
 
+        // Update existing service
+
         if ($serviceId > 0)
         {
             $sql = "UPDATE services
+
                     SET name = '$serviceName',
                         price = $price,
                         duration_minutes = $duration
+
                     WHERE service_id = $serviceId
                     AND provider_id = $providerId";
         }
+
+        // Insert new service
+
         else
         {
             $sql = "INSERT INTO services
+
                     (provider_id, name, price, duration_minutes, is_active)
+
                     VALUES
+
                     ($providerId, '$serviceName', $price, $duration, 1)";
         }
 
@@ -132,13 +160,18 @@ if (isset($_POST["save_service"]))
 }
 
 
-// Load service information for editing
+// --------------------------------
+// LOAD SERVICE FOR EDITING
+// --------------------------------
+
 if (isset($_GET["edit"]))
 {
     $serviceId = (int)$_GET["edit"];
 
     $sql = "SELECT *
+
             FROM services
+
             WHERE service_id = $serviceId
             AND provider_id = $providerId";
 
@@ -149,27 +182,39 @@ if (isset($_GET["edit"]))
         $service = mysqli_fetch_assoc($result);
 
         $serviceName = $service["name"];
+
         $price = $service["price"];
+
         $duration = $service["duration_minutes"];
     }
     else
     {
         $message = "Service not found.";
+
         $serviceId = 0;
     }
 }
 
 
-// Get all services
+// --------------------------------
+// GET ALL SERVICES
+// --------------------------------
+
 $sql = "SELECT *
+
         FROM services
+
         WHERE provider_id = $providerId
+
         ORDER BY service_id DESC";
 
 $servicesResult = mysqli_query($conn, $sql);
 
 
-// Clean output
+// --------------------------------
+// CLEAN OUTPUT
+// --------------------------------
+
 function clean($value)
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
@@ -177,8 +222,10 @@ function clean($value)
 
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
+
 
 <head>
 
@@ -196,6 +243,7 @@ function clean($value)
 
 
 <body>
+
 
 <div class="layout">
 
@@ -216,10 +264,12 @@ function clean($value)
 
         <a href="provider-profile.php">Shop profile</a>
 
+        <a href="provider-schedule.php">My Schedule</a>
+
     </div>
 
 
-    <!-- Main content -->
+    <!-- Main Content -->
 
     <div class="main">
 
@@ -243,7 +293,7 @@ function clean($value)
         </div>
 
 
-        <!-- Category information -->
+        <!-- Category Information -->
 
         <p class="service-type-note">
 
@@ -251,12 +301,12 @@ function clean($value)
 
             <?php echo clean($provider["category"]); ?>
 
-            — Token-based appointments
+            — Timetable-based appointments
 
         </p>
 
 
-        <!-- Success or error message -->
+        <!-- Success or Error Message -->
 
         <?php if ($message != "") { ?>
 
@@ -269,9 +319,10 @@ function clean($value)
         <?php } ?>
 
 
-        <!-- Add or edit service -->
+        <!-- Add or Edit Service -->
 
         <div class="service-form-card">
+
 
             <h2>
 
@@ -294,43 +345,61 @@ function clean($value)
             <form method="POST">
 
 
-                <input type="hidden"
-                       name="service_id"
-                       value="<?php echo $serviceId; ?>">
+                <input
+                    type="hidden"
+                    name="service_id"
+                    value="<?php echo $serviceId; ?>"
+                >
 
+
+                <!-- Service Name -->
 
                 <label>Service name</label>
 
-                <input type="text"
-                       name="service_name"
-                       value="<?php echo clean($serviceName); ?>"
-                       placeholder="Example: General Consultation"
-                       required>
+                <input
+                    type="text"
+                    name="service_name"
+                    value="<?php echo clean($serviceName); ?>"
+                    placeholder="Example: General Consultation"
+                    required
+                >
 
+
+                <!-- Service Price -->
 
                 <label>Price (BDT) — optional</label>
 
-                <input type="number"
-                       name="price"
-                       min="0"
-                       step="0.01"
-                       value="<?php echo clean($price); ?>"
-                       placeholder="Enter price">
+                <input
+                    type="number"
+                    name="price"
+                    min="0"
+                    step="0.01"
+                    value="<?php echo clean($price); ?>"
+                    placeholder="Enter price"
+                >
 
+
+                <!-- Service Duration -->
 
                 <label>Duration (minutes)</label>
 
-                <input type="number"
-                       name="duration"
-                       min="1"
-                       value="<?php echo clean($duration); ?>"
-                       placeholder="Example: 30"
-                       required>
+                <input
+                    type="number"
+                    name="duration"
+                    min="1"
+                    value="<?php echo clean($duration); ?>"
+                    placeholder="Example: 30"
+                    required
+                >
 
 
-                <button class="btn"
-                        type="submit"
-                        name="save_service">
+                <!-- Save Button -->
+
+                <button
+                    class="btn"
+                    type="submit"
+                    name="save_service"
+                >
 
                     Save service
 
@@ -339,16 +408,17 @@ function clean($value)
 
             </form>
 
+
         </div>
 
 
-
-        <!-- Service list -->
+        <!-- Service List -->
 
         <h2 class="section-title">Your services</h2>
 
 
         <div class="table-wrap">
+
 
             <table>
 
@@ -375,70 +445,85 @@ function clean($value)
 
                 ?>
 
-                    <tr>
+
+                <tr>
 
 
-                        <td>
+                    <!-- Service Name -->
 
-                            <?php echo clean($row["name"]); ?>
+                    <td>
 
-                        </td>
+                        <?php echo clean($row["name"]); ?>
 
-
-                        <td>
-
-                            <?php echo number_format($row["price"], 2); ?> BDT
-
-                        </td>
+                    </td>
 
 
-                        <td>
+                    <!-- Service Price -->
 
-                            <?php echo (int)$row["duration_minutes"]; ?> min
+                    <td>
 
-                        </td>
+                        <?php echo number_format($row["price"], 2); ?> BDT
 
-
-                        <td>
-
-
-                            <!-- Edit button -->
-
-                            <a class="btn btn-small btn-outline"
-                               href="provider-services.php?edit=<?php echo $row["service_id"]; ?>">
-
-                                Edit
-
-                            </a>
+                    </td>
 
 
-                            <!-- Delete button -->
+                    <!-- Service Duration -->
 
-                            <form method="POST" style="display:inline">
+                    <td>
 
+                        <?php echo (int)$row["duration_minutes"]; ?> min
 
-                                <input type="hidden"
-                                       name="service_id"
-                                       value="<?php echo $row["service_id"]; ?>">
-
-
-                                <button class="btn btn-small btn-danger"
-                                        type="submit"
-                                        name="delete_service"
-                                        onclick="return confirm('Delete this service?')">
-
-                                    Delete
-
-                                </button>
+                    </td>
 
 
-                            </form>
+                    <!-- Actions -->
+
+                    <td>
 
 
-                        </td>
+                        <!-- Edit Button -->
+
+                        <a
+                            class="btn btn-small btn-outline"
+                            href="provider-services.php?edit=<?php echo $row["service_id"]; ?>"
+                        >
+
+                            Edit
+
+                        </a>
 
 
-                    </tr>
+                        <!-- Delete Button -->
+
+                        <form method="POST" style="display:inline">
+
+
+                            <input
+                                type="hidden"
+                                name="service_id"
+                                value="<?php echo $row["service_id"]; ?>"
+                            >
+
+
+                            <button
+                                class="btn btn-small btn-danger"
+                                type="submit"
+                                name="delete_service"
+                                onclick="return confirm('Delete this service?')"
+                            >
+
+                                Delete
+
+                            </button>
+
+
+                        </form>
+
+
+                    </td>
+
+
+                </tr>
 
 
                 <?php
@@ -451,15 +536,15 @@ function clean($value)
                 ?>
 
 
-                    <tr>
+                <tr>
 
-                        <td colspan="4">
+                    <td colspan="4">
 
-                            No services found. Add your first service.
+                        No services found. Add your first service.
 
-                        </td>
+                    </td>
 
-                    </tr>
+                </tr>
 
 
                 <?php
@@ -471,12 +556,15 @@ function clean($value)
 
             </table>
 
+
         </div>
 
 
     </div>
 
+
 </div>
+
 
 </body>
 

@@ -665,6 +665,37 @@
 
 
 /* ==========================================
+   PROVIDER SCHEDULE PAGE
+========================================== */
+
+.schedule-message {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+
+    color: #166534;
+    background: #DCFCE7;
+
+    border: 1px solid #BBF7D0;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.schedule-help {
+    margin-top: 10px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.main .form-box {
+    max-width: 650px;
+}
+
+
+/* ==========================================
    15. RESPONSIVE DESIGN
 ========================================== */
 

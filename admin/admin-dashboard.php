@@ -12,10 +12,8 @@ if (!isset($_SESSION["user"]) || $_SESSION["user"]["role"] !== "admin")
     exit;
 }
 
-
 // Get admin name
 $adminName = $_SESSION["user"]["name"];
-
 
 // ======================================
 // Total Customers
@@ -28,7 +26,6 @@ $resultCustomer = mysqli_query($conn, $sqlCustomer);
 
 $totalCustomers = mysqli_num_rows($resultCustomer);
 
-
 // ======================================
 // Total Providers
 // ======================================
@@ -39,7 +36,6 @@ $resultProvider = mysqli_query($conn, $sqlProvider);
 
 $totalProviders = mysqli_num_rows($resultProvider);
 
-
 // ======================================
 // Total Appointments
 // ======================================
@@ -49,7 +45,6 @@ $sqlAppointments = "SELECT * FROM appointments";
 $resultAppointments = mysqli_query($conn, $sqlAppointments);
 
 $totalAppointments = mysqli_num_rows($resultAppointments);
-
 
 // ======================================
 // Pending Shop Approvals
@@ -62,9 +57,7 @@ $resultPending = mysqli_query($conn, $sqlPending);
 
 $totalPending = mysqli_num_rows($resultPending);
 
-
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -80,9 +73,7 @@ $totalPending = mysqli_num_rows($resultPending);
 
 </head>
 
-
 <body>
-
 
     <!-- Sidebar -->
 
@@ -95,7 +86,6 @@ $totalPending = mysqli_num_rows($resultPending);
             <span>ADMIN PANEL</span>
 
         </div>
-
 
         <nav>
 
@@ -111,12 +101,11 @@ $totalPending = mysqli_num_rows($resultPending);
                 Users
             </a>
 
-            <a href="admin-banners.php">
-                Banners
+            <a href="admin-managers.php">
+                Managers
             </a>
 
         </nav>
-
 
         <div class="sidebar-bottom">
 
@@ -128,12 +117,9 @@ $totalPending = mysqli_num_rows($resultPending);
 
     </div>
 
-
-
     <!-- Main Content -->
 
     <div class="main-content">
-
 
         <!-- Topbar -->
 
@@ -151,12 +137,9 @@ $totalPending = mysqli_num_rows($resultPending);
 
         </div>
 
-
-
         <!-- Dashboard Content -->
 
         <div class="content">
-
 
             <h2>Platform Overview</h2>
 
@@ -166,12 +149,9 @@ $totalPending = mysqli_num_rows($resultPending);
 
             </p>
 
-
-
             <!-- Statistics Cards -->
 
             <div class="stats">
-
 
                 <!-- Total Customers -->
 
@@ -187,8 +167,6 @@ $totalPending = mysqli_num_rows($resultPending);
 
                 </div>
 
-
-
                 <!-- Total Providers -->
 
                 <div class="stat-card">
@@ -202,8 +180,6 @@ $totalPending = mysqli_num_rows($resultPending);
                     </h1>
 
                 </div>
-
-
 
                 <!-- Total Appointments -->
 
@@ -219,8 +195,6 @@ $totalPending = mysqli_num_rows($resultPending);
 
                 </div>
 
-
-
                 <!-- Pending Approvals -->
 
                 <div class="stat-card pending-card">
@@ -235,21 +209,15 @@ $totalPending = mysqli_num_rows($resultPending);
 
                 </div>
 
-
             </div>
-
-
 
             <!-- Quick Actions -->
 
             <div class="quick-section">
 
-
                 <h2>Quick Actions</h2>
 
-
                 <div class="quick-cards">
-
 
                     <!-- Manage Providers -->
 
@@ -265,8 +233,6 @@ $totalPending = mysqli_num_rows($resultPending);
 
                     </a>
 
-
-
                     <!-- Manage Users -->
 
                     <a href="admin-users.php" class="quick-card">
@@ -281,34 +247,21 @@ $totalPending = mysqli_num_rows($resultPending);
 
                     </a>
 
+                    <!-- Manage Managers -->
 
+                    <a href="admin-managers.php" class="quick-card">
 
-                    <!-- Manage Banners -->
-
-                    <a href="admin-banners.php" class="quick-card">
-
-                        <h3>Manage Banners</h3>
+                        <h3>Manage Managers</h3>
 
                         <p>
-                            Add and manage promotional banners.
+                            Create and manage QueueLess platform managers.
                         </p>
 
-                        <span>View Banners →</span>
-
+                        <span>View Managers →</span>
                     </a>
-
-
                 </div>
-
             </div>
-
-
         </div>
-
-
     </div>
-
-
 </body>
-
 </html>

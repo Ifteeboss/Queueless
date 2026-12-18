@@ -213,8 +213,6 @@ $totalBlocked = $rowBlocked["total"];
 
         <a href="admin-users.php" class="active">Users</a>
 
-        <a href="admin-banners.php">Banners</a>
-
     </nav>
 
     <div class="sidebar-bottom">

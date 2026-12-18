@@ -47,31 +47,51 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             // Check password
             if (password_verify($password, $row["password_hash"]))
             {
-                // Store user information in session
-                $_SESSION["user"] = [
-                    "id" => $row["user_id"],
-                    "name" => $row["full_name"],
-                    "email" => $row["email"],
-                    "phone" => $row["phone"],
-                    "role" => $row["role"]
-                ];
-                
-                if ($row["role"] == "provider")
-               { 
-               header("Location: ../Rashed%20Musharof/provider-dashboard.php");
-               exit;
-               }
-                else if($row["role"] == "customer")
+                // Check whether account is blocked
+                if ($row["status"] == "blocked")
                 {
-                    header("Location: ../shops.html");
-                    exit;
-                }
-                else if($row["role"] == "admin")
-                {
-                    header("Location: ../admin/admin-dashboard.php");
-                    exit;
+                    $error = "Your account has been blocked. Contact Superadmin.";
                 }
 
+                else
+                {
+                    // Store user information in session
+                    $_SESSION["user"] = [
+                        "id" => $row["user_id"],
+                        "name" => $row["full_name"],
+                        "email" => $row["email"],
+                        "phone" => $row["phone"],
+                        "role" => $row["role"]
+                    ];
+
+                    // Provider Dashboard
+                    if ($row["role"] == "provider")
+                    {
+                        header("Location: ../Rashed%20Musharof/provider-dashboard.php");
+                        exit;
+                    }
+
+                    // Customer Dashboard
+                    else if ($row["role"] == "customer")
+                    {
+                        header("Location: ../shops.html");
+                        exit;
+                    }
+
+                    // Superadmin Dashboard
+                    else if ($row["role"] == "admin")
+                    {
+                        header("Location: ../admin/admin-dashboard.php");
+                        exit;
+                    }
+
+                    // Manager Dashboard
+                    else if ($row["role"] == "manager")
+                    {
+                        header("Location: ../manager/manager-dashboard.php");
+                        exit;
+                    }
+                }
             }
 
             else

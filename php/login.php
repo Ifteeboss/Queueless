@@ -13,18 +13,14 @@ $error = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST")
 {
     // Get form values
-    $identifier = trim($_POST["identifier"]);
-    $password = $_POST["password"];
+    $identifier = trim($_POST["identifier"] ?? "");
+    $password = $_POST["password"] ?? "";
+
 
     // Check empty fields
-    if (empty($identifier))
+    if (empty($identifier) || empty($password))
     {
-        $error = "Enter Email or Phone Number";
-    }
-
-    else if (empty($password))
-    {
-        $error = "Enter Password";
+        $error = "empty";
     }
 
     else
@@ -38,11 +34,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
         $result = mysqli_query($conn, $sql);
 
+
         // Check whether user exists
         if ($result && mysqli_num_rows($result) == 1)
         {
             // Get user information
             $row = mysqli_fetch_assoc($result);
+
 
             // Check password
             if (password_verify($password, $row["password_hash"]))
@@ -50,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                 // Check whether account is blocked
                 if ($row["status"] == "blocked")
                 {
-                    $error = "Your account has been blocked. Contact Superadmin.";
+                    $error = "blocked";
                 }
 
                 else
@@ -63,6 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                         "phone" => $row["phone"],
                         "role" => $row["role"]
                     ];
+
 
                     // Provider Dashboard
                     if ($row["role"] == "provider")
@@ -78,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                         exit;
                     }
 
-                    // Superadmin Dashboard
+                    // Admin Dashboard
                     else if ($row["role"] == "admin")
                     {
                         header("Location: ../admin/admin-dashboard.php");
@@ -91,20 +90,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                         header("Location: ../manager/manager-dashboard.php");
                         exit;
                     }
+
+                    else
+                    {
+                        $error = "failed";
+                    }
                 }
             }
 
             else
             {
-                $error = "Invalid Email/Phone or Password";
+                $error = "invalid";
             }
+        }
+
+        else if ($result && mysqli_num_rows($result) == 0)
+        {
+            $error = "invalid";
         }
 
         else
         {
-            $error = "Invalid Email/Phone or Password";
+            $error = "failed";
         }
     }
+
+
+    // Return to login page with error
+    if (!empty($error))
+    {
+        header("Location: ../login.html?error=" . $error);
+        exit;
+    }
+}
+
+else
+{
+    header("Location: ../login.html");
+    exit;
 }
 
 ?>

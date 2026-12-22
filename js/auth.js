@@ -28,7 +28,10 @@ else if(error == "failed")
 {
     showMessage("Login failed. Please try again.");
 }
-
+else if(error == "blocked")
+{
+    showMessage("Your account has been blocked. Contact Superadmin.");
+}
 
 
 // Show provider fields when provider is selected
@@ -76,7 +79,6 @@ for(let i = 0; i < roleButtons.length; i++)
 updateProviderFields();
 
 
-
 // Show or hide password
 let toggleButtons = document.querySelectorAll(".toggle-pass");
 
@@ -103,7 +105,6 @@ for(let i = 0; i < toggleButtons.length; i++)
         }
     });
 }
-
 
 
 // Check password strength

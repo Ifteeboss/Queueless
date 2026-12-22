@@ -882,7 +882,7 @@ h4,
 
                         <div class="waiting-message">
 
-                            Your token has been generated.
+                
                             Waiting for the service provider to send
                             an estimated time or additional instructions.
 
@@ -905,7 +905,7 @@ h4,
 
                     <div class="waiting-message">
 
-                        No token number is available for this appointment.
+                        No Time is available for this appointment.
 
                     </div>
 

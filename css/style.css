@@ -1167,3 +1167,120 @@ header.topbar {
     font-size: 21px;
   }
 }
+
+
+/* ==========================================
+   QUEUELESS - FORGOT PASSWORD PAGE
+========================================== */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background: var(--background);
+}
+
+.auth-container .card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.045);
+}
+
+.auth-container .card h2 {
+    color: var(--text);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.auth-container .card .lead {
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.auth-container .field {
+    margin-bottom: 20px;
+}
+
+.auth-container .field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.auth-container .field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+}
+
+.auth-container .field input:focus {
+    border-color: var(--brand);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08);
+}
+
+.auth-container .btn {
+    width: 100%;
+    height: 50px;
+    background: var(--brand);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-container .btn:hover {
+    background: var(--brand-dark);
+}
+
+.auth-container .switch {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+.auth-container .switch a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-container .switch a:hover {
+    text-decoration: underline;
+}
+
+.auth-container .success {
+    display: block;
+    padding: 12px;
+    margin-bottom: 18px;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .auth-container .card {
+        padding: 28px 20px;
+    }
+}

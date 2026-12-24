@@ -103,10 +103,9 @@ if (isset($_GET["status"]))
 
 
 // Build user query
-$sqlUsers = "SELECT *
+$sqlUsers = "SELECT user_id, full_name, email, phone, role, status
              FROM users
              WHERE 1=1";
-
 
 // Search by name, email or phone
 if (!empty($search))

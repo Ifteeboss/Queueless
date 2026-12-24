@@ -1,4 +1,4 @@
-
+```php
 <?php
 
 session_start();
@@ -64,7 +64,10 @@ $availableTimes = array();
 // GET PROVIDER INFORMATION
 // --------------------------------
 
-$sql = "SELECT providers.*, categories.name AS category
+$sql = "SELECT providers.provider_id,
+               providers.shop_name,
+               providers.area,
+               categories.name AS category
 
         FROM providers
 

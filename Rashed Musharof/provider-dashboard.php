@@ -22,7 +22,9 @@ $userId = (int)$_SESSION["user"]["id"];
 
 // Get provider information
 
-$sql = "SELECT * FROM providers WHERE user_id = $userId";
+$sql = "SELECT *
+        FROM providers
+        WHERE user_id = $userId";
 
 $result = mysqli_query($conn, $sql);
 

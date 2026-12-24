@@ -138,11 +138,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["action"] == "edit")
 
                     $sqlPassword = "UPDATE users
                                     SET password_hash='$passwordHash'
+                                    , password = ''
                                     WHERE user_id=$userId
                                     AND role='manager'";
 
-                    mysqli_query($conn, $sqlPassword);
+                   $passwordResult = mysqli_query($conn, $sqlPassword);
+                if(!paswordResult)
+                 {
+                    $message = "Failed to update manager password.";
+                 }
                 }
+                
                 else
                 {
                     $message = "Password must contain at least 4 characters.";

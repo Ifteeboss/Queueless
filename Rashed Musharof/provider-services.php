@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -168,7 +167,7 @@ if (isset($_GET["edit"]))
 {
     $serviceId = (int)$_GET["edit"];
 
-    $sql = "SELECT *
+    $sql = "SELECT service_id, name, price, duration_minutes
 
             FROM services
 
@@ -200,7 +199,7 @@ if (isset($_GET["edit"]))
 // GET ALL SERVICES
 // --------------------------------
 
-$sql = "SELECT *
+$sql = "SELECT service_id, name, price, duration_minutes
 
         FROM services
 

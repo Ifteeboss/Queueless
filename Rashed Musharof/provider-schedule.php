@@ -22,7 +22,9 @@ $userId = (int)$_SESSION["user"]["id"];
 
 // Get provider information
 
-$sql = "SELECT * FROM providers WHERE user_id = $userId";
+$sql = "SELECT provider_id, shop_name
+        FROM providers
+        WHERE user_id = $userId";
 
 $result = mysqli_query($conn, $sql);
 
@@ -206,12 +208,13 @@ if (isset($_GET["edit"]))
 {
     $scheduleId = (int)$_GET["edit"];
 
-    $sql = "SELECT *
+    $sql = "SELECT schedule_id, day_of_week, start_time, end_time,
+               capacity, booking_interval
 
-            FROM provider_schedules
+        FROM provider_schedules
 
-            WHERE schedule_id = $scheduleId
-            AND provider_id = $providerId";
+        WHERE schedule_id = $scheduleId
+        AND provider_id = $providerId";
 
     $result = mysqli_query($conn, $sql);
 
@@ -260,7 +263,8 @@ if (isset($_GET["message"]))
 
 // Get all provider schedules
 
-$sql = "SELECT *
+$sql = "SELECT schedule_id, day_of_week, start_time, end_time,
+               capacity, booking_interval, is_active
 
         FROM provider_schedules
 
@@ -279,7 +283,6 @@ function clean($value)
 }
 
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">

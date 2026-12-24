@@ -1,34 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Login | QueueLess</title>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+
     <div class="page">
+
         <!-- Navigation -->
         <nav class="navbar">
+
             <a href=" " class="logo">
                 <span class="logo-icon">Q</span>
                 QueueLess
             </a>
 
             <div class="nav-links">
+
                 <a href="login.html" class="nav-login">Log in</a>
-                <a href="/Queueless/php/register.php" class="nav-register">Get Registered</a>
+
+                <a href="/Queueless/php/register.php" class="nav-register">
+                    Get Registered
+                </a>
+
             </div>
+
         </nav>
+
 
         <!-- Main Section -->
         <main class="main-section">
+
             <!-- Left Side -->
             <section class="hero-section">
+
                 <div class="hero-content">
+
                     <span class="eyebrow">SMART APPOINTMENT BOOKING</span>
 
                     <h1>
@@ -42,12 +59,15 @@
                         your turn.
                     </p>
 
+
                     <!-- Hero Illustration -->
                     <div class="illustration">
+
                         <div class="illustration-circle circle-one"></div>
                         <div class="illustration-circle circle-two"></div>
 
                         <div class="booking-card">
+
                             <div class="booking-top">
                                 <span class="booking-dot"></span>
                                 <span>YOUR APPOINTMENT</span>
@@ -55,37 +75,52 @@
                             </div>
 
                             <div class="booking-body">
+
                                 <div class="booking-avatar">Q</div>
 
                                 <div class="booking-info">
                                     <strong>Hair Studio</strong>
                                     <small>Your appointment is confirmed</small>
                                 </div>
+
                             </div>
 
                             <div class="booking-bottom">
+
                                 <div>
                                     <small>YOUR TIME</small>
                                     <strong>08:00 PM</strong>
                                 </div>
-                                <div class="booking-status">Confirmed</div>
+
+                                <div class="booking-status">
+                                    Confirmed
+                                </div>
+
                             </div>
+
                         </div>
 
+
                         <div class="floating-card">
+
                             <span class="floating-icon">✓</span>
+
                             <div>
                                 <strong>You're all set!</strong>
                                 <small>No long waiting.</small>
                             </div>
+
                         </div>
 
                         <div class="decoration decoration-one"></div>
                         <div class="decoration decoration-two"></div>
+
                     </div>
+
 
                     <!-- Features -->
                     <div class="features">
+
                         <div class="feature">
                             <span>✓</span>
                             Easy Booking
@@ -100,29 +135,47 @@
                             <span>✓</span>
                             Smart Queue
                         </div>
+
                     </div>
+
                 </div>
+
             </section>
+
 
             <!-- Right Side -->
             <section class="login-section">
+
                 <div class="login-card">
+
                     <div class="mobile-logo">
                         <span class="logo-icon">Q</span>
                         QueueLess
                     </div>
 
+
                     <div class="form-heading">
+
                         <span class="welcome-label">WELCOME BACK</span>
+
                         <h2>Log in to your account.</h2>
+
                         <p>Enter your details to continue.</p>
+
                     </div>
+
 
                     <!-- Login Form -->
                     <form id="loginForm" action="php/login.php" method="POST">
+
+
                         <!-- Email or Phone -->
                         <div class="field">
-                            <label for="identifier">Email or phone number</label>
+
+                            <label for="identifier">
+                                Email or phone number
+                            </label>
+
                             <input
                                 type="text"
                                 id="identifier"
@@ -130,15 +183,21 @@
                                 placeholder="you@example.com or 01712345678"
                                 required
                             >
+
                         </div>
+
 
                         <!-- Password -->
                         <div class="field">
+
                             <div class="label-row">
+
                                 <label for="password">Password</label>
+
                             </div>
 
                             <div class="password-wrap">
+
                                 <input
                                     type="password"
                                     id="password"
@@ -146,52 +205,104 @@
                                     placeholder="Enter your password"
                                     required
                                 >
-                                <button type="button" class="toggle-pass" data-target="password">
+
+                                <button
+                                    type="button"
+                                    class="toggle-pass"
+                                    data-target="password"
+                                >
                                     Show
                                 </button>
+
                             </div>
+
                         </div>
+
 
                         <!-- Error Message -->
                         <p id="message" class="error"></p>
 
-                        <!-- Remember Me -->
+
+                        <!-- Remember Me and Forgot Password -->
                         <div class="form-options">
+
                             <label class="remember">
-                                <input type="checkbox" id="remember" checked>
+
+                                <input
+                                    type="checkbox"
+                                    id="remember"
+                                    checked
+                                >
+
                                 <span>Remember me</span>
+
                             </label>
-                            <a href="#" class="forgot-link">Forgot password?</a>
+
+                            <a
+                                href="php/forgot-password.php"
+                                class="forgot-link"
+                            >
+                                Forgot password?
+                            </a>
+
                         </div>
 
+
                         <!-- Login Button -->
-                        <button type="submit" name="login" class="login-btn">
+                        <button
+                            type="submit"
+                            name="login"
+                            class="login-btn"
+                        >
                             Log in
                             <span>→</span>
                         </button>
+
                     </form>
+
 
                     <!-- Registration Link -->
                     <div class="signup-text">
+
                         Don't have an account?
-                        <a href="/Queueless/php/register.php">Create an account</a>
+
+                        <a href="/Queueless/php/register.php">
+                            Create an account
+                        </a>
+
                     </div>
 
+
+                    <!-- Security Note -->
                     <div class="secure-note">
+
                         <span>✓</span>
+
                         Your information is protected and secure.
+
                     </div>
+
                 </div>
+
             </section>
+
         </main>
+
 
         <!-- Footer -->
         <footer class="footer">
+
             <p>© 2026 QueueLess. Making waiting easier.</p>
+
             <p>Book smarter. Save time.</p>
+
         </footer>
+
     </div>
 
+
     <script src="js/auth.js"></script>
+
 </body>
+
 </html>

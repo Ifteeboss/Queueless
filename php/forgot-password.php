@@ -1,3 +1,4 @@
+
 <?php
 
 include("db.php");
@@ -9,11 +10,12 @@ $success = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST")
 {
     $email = trim($_POST["email"] ?? "");
+    $currentPassword = $_POST["current_password"] ?? "";
     $password = $_POST["password"] ?? "";
     $confirmPassword = $_POST["confirm_password"] ?? "";
 
     // Check empty fields
-    if (empty($email) || empty($password) || empty($confirmPassword))
+    if (empty($email) || empty($currentPassword) || empty($password) || empty($confirmPassword))
     {
         $error = "Please fill in all fields.";
     }
@@ -21,13 +23,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
     // Check password length
     else if (strlen($password) < 4)
     {
-        $error = "Password must be at least 4 characters.";
+        $error = "New password must be at least 4 characters.";
     }
 
     // Check password confirmation
     else if ($password != $confirmPassword)
     {
-        $error = "Passwords do not match.";
+        $error = "New passwords do not match.";
     }
 
     // Check email format
@@ -38,29 +40,56 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
     else
     {
-        // Escape email and password
+        // Escape email
         $email = mysqli_real_escape_string($conn, $email);
-        $password = mysqli_real_escape_string($conn, $password);
 
-        // Check whether email exists
+        // Find user by email
         $sql = "SELECT * FROM users WHERE email='$email'";
         $result = mysqli_query($conn, $sql);
 
         if ($result && mysqli_num_rows($result) == 1)
         {
-            // Update password
-            $updateSql = "UPDATE users
-                          SET password='$password'
-                          WHERE email='$email'";
+            $row = mysqli_fetch_assoc($result);
+            $passwordIsValid = false;
 
-            if (mysqli_query($conn, $updateSql))
+            // Check current password
+            if (!empty($row["password_hash"])){
+
+
+            $passwordIsValid = password_verify(
+                $currentPassword,
+                $row["password_hash"]
+            );
+        
+        }
+
+        else if(isset($row["password"]) && $currentPassword === $row["password"])
+        {
+            $passwordIsValid = true;
+        }
+
+        if($passwordIsValid)
             {
-                $success = "Password changed successfully. You can now login.";
-                $email = "";
+                // Escape new password
+                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+                $updateSql = "UPDATE users
+                              SET password_hash='$hashedPassword',
+                              password = ''
+                              WHERE email='$email'";
+
+                if (mysqli_query($conn, $updateSql))
+                {
+                    $success = "Password changed successfully. You can now login.";
+                    $email = "";
+                }
+                else
+                {
+                    $error = "Something went wrong. Please try again.";
+                }
             }
             else
             {
-                $error = "Something went wrong. Please try again.";
+                $error = "Current password is incorrect.";
             }
         }
         else
@@ -90,10 +119,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
         <div class="card">
 
-            <h2>Forgot Password</h2>
+            <h2>Change Password</h2>
 
             <p class="lead">
-                Enter your registered email and create a new password.
+                Enter your registered email and current password to create a new password.
             </p>
 
             <?php
@@ -123,6 +152,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                 </div>
 
                 <div class="field">
+                    <label>Current Password</label>
+
+                    <input
+                        type="password"
+                        name="current_password"
+                        placeholder="Enter your current password"
+                        required
+                    >
+                </div>
+
+                <div class="field">
                     <label>New Password</label>
 
                     <input
@@ -145,7 +185,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                 </div>
 
                 <button type="submit" class="btn">
-                    Reset Password
+                    Change Password
                 </button>
 
             </form>

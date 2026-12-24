@@ -119,18 +119,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
         mysqli_begin_transaction($conn);
 
 
-        // Convert password into a secure hash
-
-        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-
         // Protect values before using them in SQL
 
         $name = mysqli_real_escape_string($conn, $name);
         $email = mysqli_real_escape_string($conn, $email);
         $phone = mysqli_real_escape_string($conn, $phone);
 
-        $hashedPassword = mysqli_real_escape_string($conn, $hashedPassword);
+        // Convert the password into a secure hash before saving it.
+        // Never store the original password in the database.
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
         $role = mysqli_real_escape_string($conn, $role);
 
@@ -161,7 +158,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
         $sql = "INSERT INTO users
                 (full_name, email, phone, password_hash, role)
                 VALUES
-                ('$name', $emailValue, $phoneValue, '$hashedPassword', '$role')";
+                ('$name', $emailValue, $phoneValue, '$passwordHash', '$role')";
 
         $result = mysqli_query($conn, $sql);
 

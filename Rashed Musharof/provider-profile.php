@@ -22,7 +22,9 @@ $userId = (int)$_SESSION["user"]["id"];
 
 // Get provider information
 
-$sql = "SELECT * FROM providers WHERE user_id = $userId";
+$sql = "SELECT provider_id, shop_name, address, opening_time, closing_time, off_day
+        FROM providers
+        WHERE user_id = $userId";
 
 $result = mysqli_query($conn, $sql);
 
@@ -137,8 +139,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
             // Get updated provider information
 
-            $sql = "SELECT * FROM providers
-                    WHERE provider_id = $providerId";
+        $sql = "SELECT provider_id, shop_name, address, opening_time, closing_time, off_day
+        FROM providers
+        WHERE provider_id = $providerId";
 
             $result = mysqli_query($conn, $sql);
 

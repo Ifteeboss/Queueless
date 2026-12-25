@@ -224,13 +224,13 @@ if ($maxSales == 0)
 
             <a href="provider-appointments.php">Appointments</a>
 
-            <a href="provider-services.php">Services</a>
+            <a href="provider-profile.php">Profile</a>
 
             <a href="provider-sales.php">Sales</a>
 
-            <a href="provider-profile.php">Shop profile</a>
+            <a href="provider-schedule.php">Schedule</a>
 
-            <a href="provider-schedule.php">My Schedule</a>
+            <a href="provider-services.php">Services</a>
 
         </div>
 

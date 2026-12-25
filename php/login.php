@@ -1,4 +1,4 @@
-```php
+
 <?php
 
 session_start();
@@ -28,7 +28,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
         // Find user using email or phone
 
-        $sql = "SELECT * FROM users
+        $sql = "SELECT user_id, full_name, email, phone, role,
+                       status, password, password_hash
+                FROM users
                 WHERE email='$identifier'
                 OR phone='$identifier'";
 
@@ -42,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
 
             $passwordIsValid = false;
 
-            // Check hashed password
+            // Check new password hash first
 
             if (!empty($row["password_hash"]))
             {
@@ -52,31 +54,54 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                 );
             }
 
-            // Check old plain text password
+            // Check old password column
 
-            else if (isset($row["password"]) && $password === $row["password"])
+            else if (!empty($row["password"]))
             {
-                $passwordIsValid = true;
+                // First check whether old password is already hashed
 
-                // Convert old password into hashed password
-
-                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-                $userId = $row["user_id"];
-
-                $updateSql = "UPDATE users
-                              SET password_hash='$hashedPassword',
-                                  password=''
-                              WHERE user_id='$userId'";
-
-                $updateResult = mysqli_query($conn, $updateSql);
-
-                // Check whether password update succeeded
-
-                if (!$updateResult)
+                if (password_verify($password, $row["password"]))
                 {
-                    $passwordIsValid = false;
-                    $error = "failed";
+                    $passwordIsValid = true;
+                }
+
+                // Otherwise check old plain text password
+
+                else if ($password === $row["password"])
+                {
+                    $passwordIsValid = true;
+                }
+
+                // Convert old password into new hash
+
+                if ($passwordIsValid)
+                {
+                    $hashedPassword = password_hash(
+                        $password,
+                        PASSWORD_DEFAULT
+                    );
+
+                    $userId = (int)$row["user_id"];
+
+                    $hashedPassword = mysqli_real_escape_string(
+                        $conn,
+                        $hashedPassword
+                    );
+
+                    $updateSql = "UPDATE users
+                                  SET password_hash='$hashedPassword',
+                                      password=''
+                                  WHERE user_id=$userId";
+
+                    $updateResult = mysqli_query($conn, $updateSql);
+
+                    // Check whether password update succeeded
+
+                    if (!$updateResult)
+                    {
+                        $passwordIsValid = false;
+                        $error = "failed";
+                    }
                 }
             }
 
